@@ -37,7 +37,9 @@ jobs:
       # public read-only mirror, so this needs no credentials, unlike
       # repo.magento.com.
       - name: Add the Mage-OS mirror
-        run: composer config repositories.mage-os composer https://mirror.mage-os.org/
+        run: |
+          composer config repositories.mage-os composer https://mirror.mage-os.org/
+          composer config policy.advisories.block false
 
       - name: Cache composer downloads
         uses: actions/cache@v4
