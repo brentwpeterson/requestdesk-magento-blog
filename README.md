@@ -579,6 +579,7 @@ These endpoints allow RequestDesk to push content to Magento:
 | `GET` | `/V1/requestdesk/external/blog/posts/:postId` | Get single post |
 | `PUT` | `/V1/requestdesk/external/blog/posts/:postId` | Update post |
 | `DELETE` | `/V1/requestdesk/external/blog/posts/:postId` | Delete post |
+| `POST` | `/V1/requestdesk/external/blog/media` | Upload featured image to `pub/media/blog/post` |
 
 ## Database Schema
 
@@ -950,6 +951,16 @@ Answer Engine Optimization (AEO) is the practice of structuring content so AI sy
 - Content not optimized for AI will become invisible
 
 ## Changelog
+
+### 1.14.5 (2026-12-11)
+
+- **New: External Blog media upload endpoint (`POST /V1/requestdesk/external/blog/media`).**
+  Authenticated via `X-RequestDesk-Key` (same as the External Blog post routes).
+  Accepts `filename`, `contentBase64` (raw base64 or `data:image/...;base64,`), and optional
+  `mimeType`, validates extension, 10 MiB max size, and binary magic bytes (JPEG, PNG, GIF,
+  WebP), avoids filename collisions without overwriting existing images, writes to
+  `pub/media/blog/post/`, and returns the media-relative `path` (for `createPost`'s
+  `featuredImage`) plus the resolved public `url`.
 
 ### 1.14.4 (2026-11-26)
 

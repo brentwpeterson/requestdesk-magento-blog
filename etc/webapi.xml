@@ -198,4 +198,12 @@
         </resources>
     </route>
 
+    <!-- Upload Blog Featured Media (writes to pub/media/blog/post) -->
+    <route url="/V1/requestdesk/external/blog/media" method="POST">
+        <service class="RequestDesk\Blog\Api\ExternalMediaInterface" method="uploadMedia"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
 </routes>

@@ -145,7 +145,8 @@ class ExternalBlog implements ExternalBlogInterface
                 'update' => 'PUT /V1/requestdesk/external/blog/posts/:postId',
                 'delete' => 'DELETE /V1/requestdesk/external/blog/posts/:postId',
                 'get' => 'GET /V1/requestdesk/external/blog/posts/:postId',
-                'list' => 'GET /V1/requestdesk/external/blog/posts'
+                'list' => 'GET /V1/requestdesk/external/blog/posts',
+                'upload_media' => 'POST /V1/requestdesk/external/blog/media'
             ]
         ];
     }

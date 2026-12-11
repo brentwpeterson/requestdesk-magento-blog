@@ -29,6 +29,9 @@
     <preference for="RequestDesk\Blog\Api\ExternalBlogInterface"
                 type="RequestDesk\Blog\Model\ExternalBlog"/>
 
+    <preference for="RequestDesk\Blog\Api\ExternalMediaInterface"
+                type="RequestDesk\Blog\Model\ExternalMedia"/>
+
     <!--
         Optional Q&A integration seam.
 
