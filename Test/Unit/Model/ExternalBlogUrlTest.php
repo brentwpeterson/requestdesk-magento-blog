@@ -19,6 +19,7 @@ use Psr\Log\LoggerInterface;
 use RequestDesk\Blog\Api\Data\PostInterface;
 use RequestDesk\Blog\Api\PostRepositoryInterface;
 use RequestDesk\Blog\Model\ApiKeyValidator;
+use RequestDesk\Blog\Model\AuthorResolver;
 use RequestDesk\Blog\Model\Config;
 use RequestDesk\Blog\Model\ExternalBlog;
 use RequestDesk\Blog\Model\PostCategoryResolver;
@@ -69,7 +70,8 @@ class ExternalBlogUrlTest extends TestCase
             $this->createMock(TagResolver::class),
             $this->createMock(PostCategoryResolver::class),
             $this->urlBuilder,
-            $config
+            $config,
+            $this->createMock(AuthorResolver::class)
         );
     }
 
