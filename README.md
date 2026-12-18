@@ -952,6 +952,12 @@ Answer Engine Optimization (AEO) is the practice of structuring content so AI sy
 
 ## Changelog
 
+### 1.14.6 (2026-12-18)
+
+- External Blog API: `createPost` and `updatePost` attach the post to the `requestdesk_blog_author`
+  record whose name matches `author`, creating that record when it does not exist. Posts published
+  through the API (for example as "Evrig Staff Writer") now show their author and have an author page.
+
 ### 1.14.5 (2026-12-11)
 
 - **New: External Blog media upload endpoint (`POST /V1/requestdesk/external/blog/media`).**
