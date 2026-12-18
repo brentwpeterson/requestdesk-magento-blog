@@ -48,6 +48,7 @@ class ExternalBlog implements ExternalBlogInterface
      * @param PostCategoryResolver $postCategoryResolver
      * @param UrlInterface $urlBuilder
      * @param Config $config
+     * @param AuthorResolver $authorResolver
      */
     public function __construct(
         private readonly PostRepositoryInterface $postRepository,
@@ -62,7 +63,8 @@ class ExternalBlog implements ExternalBlogInterface
         private readonly TagResolver $tagResolver,
         private readonly PostCategoryResolver $postCategoryResolver,
         private readonly UrlInterface $urlBuilder,
-        private readonly Config $config
+        private readonly Config $config,
+        private readonly AuthorResolver $authorResolver
     ) {
     }
 
@@ -220,6 +222,7 @@ class ExternalBlog implements ExternalBlogInterface
                 ->setRequestdeskLastSync(date('Y-m-d H:i:s'));
 
             $this->applyPublishedAt($post, $publishedAt);
+            $this->linkAuthorRecord($post, $author);
 
             $savedPost = $this->postRepository->save($post);
 
@@ -243,6 +246,29 @@ class ExternalBlog implements ExternalBlogInterface
                 'success' => false,
                 'error' => $e->getMessage()
             ];
+        }
+    }
+
+    /**
+     * Attach the post to the blog author record with this name, creating the record
+     * when none exists, so the post shows the author and links to their author page.
+     *
+     * The API used to store the name only in the legacy free-text `author` column, so a
+     * post published as "Evrig Staff Writer" showed no author and the page's schema
+     * named the site instead. A blank name leaves author_id alone.
+     *
+     * @param PostInterface $post
+     * @param string|null $author
+     * @return void
+     */
+    private function linkAuthorRecord(PostInterface $post, ?string $author): void
+    {
+        if ($author === null || trim($author) === '') {
+            return;
+        }
+        $authorId = $this->authorResolver->getOrCreateByName($author);
+        if ($authorId > 0) {
+            $post->setAuthorId($authorId);
         }
     }
 
@@ -352,6 +378,7 @@ class ExternalBlog implements ExternalBlogInterface
         }
         if (isset($data['author'])) {
             $post->setAuthor($data['author']);
+            $this->linkAuthorRecord($post, $data['author']);
         }
         if (isset($data['seo_title'])) {
             $post->setMetaTitle($data['seo_title']);

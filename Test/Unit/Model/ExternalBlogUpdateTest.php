@@ -19,6 +19,7 @@ use Psr\Log\LoggerInterface;
 use RequestDesk\Blog\Api\Data\PostInterface;
 use RequestDesk\Blog\Api\PostRepositoryInterface;
 use RequestDesk\Blog\Model\ApiKeyValidator;
+use RequestDesk\Blog\Model\AuthorResolver;
 use RequestDesk\Blog\Model\Config;
 use RequestDesk\Blog\Model\ExternalBlog;
 use RequestDesk\Blog\Model\PostCategoryResolver;
@@ -38,6 +39,9 @@ class ExternalBlogUpdateTest extends TestCase
 
     /** @var PostCategoryResolver&MockObject */
     private PostCategoryResolver $postCategoryResolver;
+
+    /** @var AuthorResolver&MockObject */
+    private AuthorResolver $authorResolver;
 
     /** @var ExternalBlog */
     private ExternalBlog $externalBlog;
@@ -63,7 +67,8 @@ class ExternalBlogUpdateTest extends TestCase
             $this->createMock(TagResolver::class),
             $this->postCategoryResolver,
             $urlBuilder,
-            $this->createMock(Config::class)
+            $this->createMock(Config::class),
+            $this->authorResolver = $this->createMock(AuthorResolver::class)
         );
     }
 
@@ -109,6 +114,36 @@ class ExternalBlogUpdateTest extends TestCase
         $this->postCategoryResolver->expects($this->never())->method('syncForPost');
 
         $result = $this->externalBlog->updatePost(postId: '42');
+
+        $this->assertTrue($result['success']);
+    }
+
+    public function testAuthorNameLinksTheAuthorRecordOnUpdate(): void
+    {
+        $post = $this->createMock(PostInterface::class);
+        $post->method('getPostId')->willReturn(42);
+        $post->expects($this->once())->method('setAuthor')->with('Evrig Staff Writer');
+        $post->expects($this->once())->method('setAuthorId')->with(7);
+        $this->authorResolver->expects($this->once())
+            ->method('getOrCreateByName')->with('Evrig Staff Writer')->willReturn(7);
+        $this->postRepository->method('getById')->willReturn($post);
+        $this->postRepository->method('save')->willReturn($post);
+
+        $result = $this->externalBlog->updatePost(postId: '42', author: 'Evrig Staff Writer');
+
+        $this->assertTrue($result['success']);
+    }
+
+    public function testNoAuthorLeavesTheAuthorRecordAlone(): void
+    {
+        $post = $this->createMock(PostInterface::class);
+        $post->method('getPostId')->willReturn(42);
+        $post->expects($this->never())->method('setAuthorId');
+        $this->authorResolver->expects($this->never())->method('getOrCreateByName');
+        $this->postRepository->method('getById')->willReturn($post);
+        $this->postRepository->method('save')->willReturn($post);
+
+        $result = $this->externalBlog->updatePost(postId: '42', title: 'New title');
 
         $this->assertTrue($result['success']);
     }
