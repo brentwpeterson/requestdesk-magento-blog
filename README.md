@@ -952,6 +952,15 @@ Answer Engine Optimization (AEO) is the practice of structuring content so AI sy
 
 ## Changelog
 
+### 1.14.7 (2026-12-21)
+
+- `requestdesk:blog:migrate-amasty` now writes author avatars under `blog/`, where
+  `requestdesk:blog:migrate-media` copies them. Before, an Amasty avatar such as `artur.jpeg` was kept
+  as a bare file name, resolved to `/media/artur.jpeg` and showed as a broken image on the author page.
+- Re-running `requestdesk:blog:migrate-amasty` repairs authors migrated earlier: an avatar that still
+  holds the Amasty value is moved to `blog/` once (summary line `author avatars`). An avatar uploaded in
+  the admin since is left alone, and a second run changes nothing.
+
 ### 1.14.6 (2026-12-18)
 
 - External Blog API: `createPost` and `updatePost` attach the post to the `requestdesk_blog_author`
