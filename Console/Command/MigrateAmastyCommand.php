@@ -170,6 +170,9 @@ class MigrateAmastyCommand extends Command
         $mediaFixed = 0;
         $altsFilled = 0;
         $robotsFilled = 0;
+        /** @var array<int,true> $avatarsChecked Amasty author ids whose avatar was already examined */
+        $avatarsChecked = [];
+        $avatarsFixed = 0;
         $failed = 0;
         $tagLinks = 0;
         $categoryLinks = 0;
@@ -266,6 +269,25 @@ class MigrateAmastyCommand extends Command
                     $touched = true;
                 }
 
+                // Authors created before 1.14.7 kept Amasty's bare avatar file
+                // name, which resolves to /media/<file> and 404s, while the
+                // file itself was copied to pub/media/blog. Repaired once per
+                // author, only while ours still holds the Amasty value.
+                $amastyAuthorId = (int) ($row['author_id'] ?? 0);
+                if ($amastyAuthorId > 0 && !isset($avatarsChecked[$amastyAuthorId])) {
+                    $avatarsChecked[$amastyAuthorId] = true;
+                    $amastyAuthor = $this->authorDetails($amastyAuthorId);
+                    if ($this->backfillAuthorAvatar($amastyAuthor['name'], $amastyAuthor['avatar'], $dryRun)) {
+                        $output->writeln(
+                            $dryRun
+                                ? "  would move author avatar to blog/: {$amastyAuthor['name']}"
+                                : "  moved author avatar to blog/: {$amastyAuthor['name']}"
+                        );
+                        $avatarsFixed++;
+                        $touched = true;
+                    }
+                }
+
                 if (!$touched) {
                     $output->writeln("  skip (exists): {$urlKey}");
                     $skipped++;
@@ -351,7 +373,7 @@ class MigrateAmastyCommand extends Command
                 $blogAuthorId = $this->authorResolver->getOrCreateByName(
                     $amastyAuthor['name'],
                     $amastyAuthor['bio'],
-                    $amastyAuthor['avatar'],
+                    AmastyMediaPath::featuredImage($amastyAuthor['avatar']),
                     $amastyAuthor['url_key']
                 );
                 if ($blogAuthorId && !isset($authorsSeen[$blogAuthorId])) {
@@ -411,6 +433,7 @@ class MigrateAmastyCommand extends Command
         $output->writeln("  image paths:     {$mediaFixed}  (moved to blog/ on posts already present)");
         $output->writeln("  image alts:      {$altsFilled}  (filled in on posts already present)");
         $output->writeln("  meta robots:     {$robotsFilled}  (set on posts already present)");
+        $output->writeln("  author avatars:  {$avatarsFixed}  (moved to blog/ on authors already present)");
         $output->writeln("  posts failed:    {$failed}  (rolled back, safe to re-run)");
         $output->writeln("  tag links:       {$tagLinks}");
         $output->writeln('  authors linked:  ' . count($authorsSeen));
@@ -867,6 +890,51 @@ class MigrateAmastyCommand extends Command
      * @param bool $dryRun
      * @return bool true when something was moved, or would have been
      */
+    /**
+     * Point an existing author's avatar at pub/media/blog, the 1.14.7 repair.
+     *
+     * Only an avatar that still equals the Amasty value is moved, so an avatar
+     * uploaded in the admin since is kept, and a second run changes nothing.
+     *
+     * @param string $authorName Amasty author name, matched as AuthorResolver does
+     * @param string $sourceAvatar Amasty avatar value as stored in amasty_blog_author
+     * @param bool $dryRun
+     * @return bool true when the avatar was (or would be) moved
+     */
+    private function backfillAuthorAvatar(string $authorName, string $sourceAvatar, bool $dryRun): bool
+    {
+        $authorName = trim($authorName);
+        $sourceAvatar = trim($sourceAvatar);
+        if ($authorName === '' || $sourceAvatar === '') {
+            return false;
+        }
+
+        $moved = AmastyMediaPath::featuredImage($sourceAvatar);
+        if ($moved === null || $moved === $sourceAvatar) {
+            return false;
+        }
+
+        $connection = $this->resource->getConnection();
+        $table = $this->resource->getTableName('requestdesk_blog_author');
+        $row = $connection->fetchRow(
+            $connection->select()
+                ->from($table, ['author_id', 'avatar'])
+                ->where('LOWER(name) = ?', mb_strtolower($authorName))
+                ->limit(1)
+        ) ?: [];
+        if ($row === [] || trim((string) ($row['avatar'] ?? '')) !== $sourceAvatar) {
+            return false;
+        }
+
+        if ($dryRun) {
+            return true;
+        }
+
+        $connection->update($table, ['avatar' => $moved], ['author_id = ?' => (int) $row['author_id']]);
+
+        return true;
+    }
+
     private function backfillMediaPaths(int $postId, ?string $sourceThumbnail, bool $dryRun): bool
     {
         $connection = $this->resource->getConnection();
