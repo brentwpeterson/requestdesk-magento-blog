@@ -70,6 +70,7 @@
                 <item name="requestdesk_blog_post_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Post\Grid\Collection</item>
                 <item name="requestdesk_blog_comment_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Comment\Grid\Collection</item>
                 <item name="requestdesk_blog_tag_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Tag\Grid\Collection</item>
+                <item name="requestdesk_blog_cta_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Cta\Grid\Collection</item>
                 <item name="requestdesk_blog_author_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Author\Grid\Collection</item>
                 <item name="requestdesk_blog_category_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Category\Grid\Collection</item>
             </argument>
@@ -155,6 +156,14 @@
         </arguments>
     </type>
 
+    <!-- Call to action images share the post image folder. Cta\Upload extends
+         Post\Upload and takes its uploader from the node above. -->
+    <type name="RequestDesk\Blog\Controller\Adminhtml\Cta\Save">
+        <arguments>
+            <argument name="imageUploader" xsi:type="object">RequestDesk\Blog\Model\PostImageUploader</argument>
+        </arguments>
+    </type>
+
     <!-- Purge the blog page cache after CLI commands that write blog data
          directly. See Plugin/CleanBlogCacheAfterCommand. -->
     <type name="RequestDesk\Blog\Console\Command\DisableCommentsCommand">
@@ -205,6 +214,15 @@
         <arguments>
             <argument name="mainTable" xsi:type="string">requestdesk_blog_tag</argument>
             <argument name="resourceModel" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Tag</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Call to action Grid Collection (registered in the CollectionFactory node above) -->
+    <virtualType name="RequestDesk\Blog\Model\ResourceModel\Cta\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">requestdesk_blog_cta</argument>
+            <argument name="resourceModel" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Cta</argument>
         </arguments>
     </virtualType>
 

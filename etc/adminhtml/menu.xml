@@ -88,5 +88,15 @@
              sortOrder="14"
              action="requestdesk_blog/author/index"
              resource="RequestDesk_Blog::authors"/>
+
+        <!-- Calls to Action Submenu -->
+        <add id="RequestDesk_Blog::ctas_menu"
+             title="Calls to Action"
+             translate="title"
+             module="RequestDesk_Blog"
+             parent="RequestDesk_Blog::blog"
+             sortOrder="14"
+             action="requestdesk_blog/cta/index"
+             resource="RequestDesk_Blog::ctas"/>
     </menu>
 </config>

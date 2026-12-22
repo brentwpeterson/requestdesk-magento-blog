@@ -23,5 +23,12 @@
              method="execute">
             <schedule>* * * * *</schedule>
         </job>
+
+        <!-- Refresh cached pages when a call to action starts or ends -->
+        <job name="requestdesk_blog_refresh_ctas"
+             instance="RequestDesk\Blog\Cron\RefreshCtas"
+             method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
     </group>
 </config>

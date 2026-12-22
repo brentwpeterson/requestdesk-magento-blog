@@ -121,6 +121,9 @@ class Save extends Action
                 $post->setAuthor((string)$data['author']);
             }
             $post->setAuthorId(!empty($data['author_id']) ? (int)$data['author_id'] : null);
+            // Empty is "follow the rules" (NULL) and "0" is "none", see Model\Cta.
+            $ctaChoice = (string)($data['cta_id'] ?? '');
+            $post->setData('cta_id', $ctaChoice !== '' ? (int)$ctaChoice : null);
             $this->applyPublishStatus($post, $data);
             $post->setCommentsEnabled(isset($data['comments_enabled']) ? (bool)$data['comments_enabled'] : false);
 

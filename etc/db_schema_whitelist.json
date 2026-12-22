@@ -20,7 +20,8 @@
             "updated_at": true,
             "author_id": true,
             "comments_enabled": true,
-            "short_description": true
+            "short_description": true,
+            "cta_id": true
         },
         "index": {
             "REQUESTDESK_BLOG_POST_STATUS": true,
@@ -193,6 +194,34 @@
             "REQUESTDESK_BLOG_AUTHOR_URL_KEY": true,
             "REQUESTDESK_BLOG_AUTHOR_ADMIN_USER_ID": true,
             "REQUESTDESK_BLOG_AUTHOR_ADMIN_USER_ID_ADMIN_USER_USER_ID": true
+        }
+    },
+    "requestdesk_blog_cta": {
+        "column": {
+            "cta_id": true,
+            "name": true,
+            "status": true,
+            "is_live": true,
+            "heading": true,
+            "body": true,
+            "button_label": true,
+            "button_url": true,
+            "image": true,
+            "image_alt": true,
+            "placement": true,
+            "paragraph_number": true,
+            "applies_to": true,
+            "category_ids": true,
+            "tag_ids": true,
+            "post_ids": true,
+            "start_at": true,
+            "end_at": true,
+            "sort_order": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
         }
     }
 }

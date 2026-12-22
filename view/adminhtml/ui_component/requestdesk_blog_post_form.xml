@@ -231,6 +231,28 @@
         </field>
     </fieldset>
 
+    <fieldset name="call_to_action">
+        <settings>
+            <label translate="true">Call to Action</label>
+            <collapsible>true</collapsible>
+        </settings>
+
+        <field name="cta_id" sortOrder="10" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Call to Action</label>
+                <notice translate="true">Added to the page as it loads, never to the post text. Manage the list under Content &gt; RequestDesk Blog &gt; Calls to Action.</notice>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="RequestDesk\Blog\Model\Cta\Source\PostChoice"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+
     <fieldset name="content">
         <settings>
             <label translate="true">Content</label>

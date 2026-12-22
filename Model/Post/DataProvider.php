@@ -92,6 +92,8 @@ class DataProvider extends AbstractDataProvider
             $this->loadedData[$postId]['comments_enabled'] = (string) (int) $post->getData('comments_enabled');
             // NULL (store default) as '', the value of the select's "Use store default".
             $this->loadedData[$postId]['meta_robots'] = (string) $post->getData('meta_robots');
+            // NULL (follow the rules) as '', and 0 (none) as "0", see Model\Cta.
+            $this->loadedData[$postId]['cta_id'] = (string) $post->getData('cta_id');
             // Ids as STRINGS: the form renders every option value as a string
             // ("11") and the multiselect matches strictly, so int ids left the
             // saved categories, tags and Q&A pairs unselected on edit.
