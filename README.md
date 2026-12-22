@@ -987,7 +987,7 @@ Answer Engine Optimization (AEO) is the practice of structuring content so AI sy
 
 ## Changelog
 
-### 1.16.0 (unreleased)
+### 1.16.0 (2026-12-22)
 
 1.15.0 is reserved for the multi-website work, which is not released yet.
 
