@@ -19,6 +19,7 @@ namespace RequestDesk\Blog\Controller\Adminhtml\Post;
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Catalog\Model\ImageUploader;
+use Magento\Framework\App\Request\DataPersistorInterface;
 use Magento\Framework\App\ResourceConnection;
 use RequestDesk\Blog\Api\Data\PostInterface;
 use RequestDesk\Blog\Api\PostRepositoryInterface;
@@ -60,6 +61,7 @@ class Save extends Action
      * @param ImageUploader $imageUploader
      * @param UploaderImagePath $uploaderImagePath
      * @param EpisodeStorage $episodeStorage
+     * @param DataPersistorInterface $dataPersistor
      */
     public function __construct(
         Context $context,
@@ -72,7 +74,8 @@ class Save extends Action
         private readonly ResourceConnection $resource,
         private readonly ImageUploader $imageUploader,
         private readonly UploaderImagePath $uploaderImagePath,
-        private readonly EpisodeStorage $episodeStorage
+        private readonly EpisodeStorage $episodeStorage,
+        private readonly DataPersistorInterface $dataPersistor
     ) {
         parent::__construct($context);
         $this->postRepository = $postRepository;
@@ -161,6 +164,9 @@ class Save extends Action
             $this->logger->error('RequestDesk Blog: failed to save post', ['exception' => $e]);
             $this->messageManager->addErrorMessage(__('An error occurred while saving the post.'));
         }
+
+        // Read back by Model\Post\DataProvider, so nothing typed is lost.
+        $this->dataPersistor->set('requestdesk_blog_post', $data);
 
         return $resultRedirect->setPath('*/*/edit', ['post_id' => $postId]);
     }
