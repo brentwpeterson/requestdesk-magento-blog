@@ -286,7 +286,7 @@
                                 </action>
                             </actions>
                         </rule>
-                        <rule name="2">
+                        <rule name="1">
                             <value>default</value>
                             <actions>
                                 <action name="0">
@@ -303,7 +303,7 @@
                                 </action>
                             </actions>
                         </rule>
-                        <rule name="1">
+                        <rule name="2">
                             <value>selected</value>
                             <actions>
                                 <action name="0">
