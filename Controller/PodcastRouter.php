@@ -48,18 +48,21 @@ class PodcastRouter implements RouterInterface
     {
         $path = trim((string) $request->getPathInfo(), '/');
         if ($path === ''
-            || $request->getModuleName() === Config::ROUTE_FRONT_NAME
             || !$this->podcastConfig->isPageEnabled()
             || $path !== $this->podcastConfig->getUrlPath()
         ) {
             return null;
         }
 
+        // Not a Forward, as in Router: a forward goes through the routers again,
+        // where the category's rewrite would take the address back. The route
+        // name is what the layout handle is built from.
         $request->setModuleName(Config::ROUTE_FRONT_NAME)
+            ->setRouteName(Config::ROUTE_FRONT_NAME)
             ->setControllerName('podcastpage')
             ->setActionName('index');
         $request->setAlias(\Magento\Framework\Url::REWRITE_REQUEST_PATH_ALIAS, $path);
 
-        return $this->actionFactory->create(\Magento\Framework\App\Action\Forward::class);
+        return $this->actionFactory->create(Podcastpage\Index::class);
     }
 }
