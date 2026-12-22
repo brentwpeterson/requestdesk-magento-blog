@@ -243,14 +243,6 @@
         </arguments>
     </type>
 
-    <!-- Optional in the constructor, so a theme module that extends PostList keeps working. -->
-    <type name="RequestDesk\Blog\Block\PostList">
-        <arguments>
-            <argument name="podcastConfig" xsi:type="object">RequestDesk\Blog\Model\PodcastConfig</argument>
-            <argument name="episodeStorage" xsi:type="object">RequestDesk\Blog\Model\Podcast\EpisodeStorage</argument>
-        </arguments>
-    </type>
-
     <!--
         The author grid has no virtualType: RequestDesk\Blog\Model\ResourceModel\Author\Grid\Collection
         is a concrete class, because it adds the admin_user join. The category grid

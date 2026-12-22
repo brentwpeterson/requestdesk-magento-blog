@@ -64,6 +64,26 @@ the page loads, so the post's own content never changes.
   None, or one named call to action
 - One per post. When several match, the lowest priority number wins, then the newest
 
+### Podcasts
+A podcast episode is a blog post with a show chosen in the post form's Podcast
+Episode section. Its address, text and comments stay those of the post.
+- **Episodes:** season, episode number, guest, video link (YouTube, Vimeo or a file),
+  audio link (Transistor or a file) and transcript. The player goes at the top of the
+  post, and the same video embedded in the text is left out when the page is shown
+- **Shows:** the groups on the podcast page, at Content → RequestDesk Blog → Podcast
+  Shows. Deleting a show leaves its episodes on the blog as posts
+- **Podcast page:** banner, optional HubSpot form, newest episode, then every episode
+  by show. Off until enabled at Stores → Configuration → RequestDesk → Blog → Podcasts.
+  It takes over its address even when a category already uses it, and gives it back
+  when turned off
+- **Blog list:** a setting keeps episodes off the main list
+- Adds `PodcastSeries`, `PodcastEpisode` and `VideoObject` JSON-LD
+- Existing posts become episodes with a command. Season and episode number are read
+  from the title and the video from the text. Safe to run again:
+  ```bash
+  bin/magento requestdesk:blog:import-podcasts --category="10:Recent Interviews" --dry-run
+  ```
+
 ### Comments
 - Guest comment form with form-key CSRF protection and a honeypot spam guard
 - Moderation grid (pending / approved / spam) with mass Approve / Spam / Delete
