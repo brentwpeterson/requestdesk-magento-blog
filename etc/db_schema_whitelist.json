@@ -223,5 +223,37 @@
         "constraint": {
             "PRIMARY": true
         }
+    },
+    "requestdesk_blog_podcast_show": {
+        "column": {
+            "show_id": true,
+            "name": true,
+            "description": true,
+            "status": true,
+            "sort_order": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "requestdesk_blog_podcast_episode": {
+        "column": {
+            "post_id": true,
+            "show_id": true,
+            "season": true,
+            "episode_number": true,
+            "guest": true,
+            "video_url": true,
+            "audio_url": true,
+            "transcript": true
+        },
+        "index": {
+            "REQUESTDESK_BLOG_PODCAST_EPISODE_SHOW_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_2F54B704C36FF3A4B1F2E5CC46B9B014": true,
+            "FK_5DC3F4CA9EDD52070B3414181E7C3BF9": true
+        }
     }
 }
