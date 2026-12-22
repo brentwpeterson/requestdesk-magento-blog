@@ -42,6 +42,18 @@ class CtaResolverTest extends TestCase
         $this->assertNull($this->resolve([$this->cta(1, ['applies_to' => 'selected', 'post_ids' => '55'])], null));
     }
 
+    public function testTheDefaultFillsInOnlyWhenNothingElseMatches(): void
+    {
+        $default = $this->cta(1, ['applies_to' => 'default']);
+        $match = $this->cta(2, ['applies_to' => 'selected', 'category_ids' => '10']);
+        $other = $this->cta(3, ['applies_to' => 'selected', 'category_ids' => '99']);
+
+        $this->assertSame(2, $this->resolve([$default, $match], null));
+        $this->assertSame(1, $this->resolve([$default, $other], null));
+        $this->assertSame(1, $this->resolve([$default, $other], 77));
+        $this->assertNull($this->resolve([$default], Cta::POST_NONE));
+    }
+
     public function testNoneOnThePostWins(): void
     {
         $this->assertNull($this->resolve([$this->cta(1)], Cta::POST_NONE));

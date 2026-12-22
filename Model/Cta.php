@@ -31,6 +31,9 @@ class Cta extends AbstractModel implements IdentityInterface
     public const APPLIES_TO_ALL = 'all';
     public const APPLIES_TO_SELECTED = 'selected';
 
+    /** Shown on a post no other call to action matches. */
+    public const APPLIES_TO_DEFAULT = 'default';
+
     public const PLACEMENT_AFTER_PARAGRAPH = 'after_paragraph';
     public const PLACEMENT_MIDDLE = 'middle';
     public const PLACEMENT_BEFORE_QA = 'before_qa';

@@ -266,11 +266,28 @@
             <settings>
                 <dataType>text</dataType>
                 <label translate="true">Show On</label>
-                <notice translate="true">A post can also choose its own call to action, or none, on its edit page.</notice>
+                <notice translate="true">Default fills in when nothing else matches a post. A post can also choose its own call to action, or none, on its edit page.</notice>
                 <switcherConfig>
                     <rules>
                         <rule name="0">
                             <value>all</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_cta_form.requestdesk_blog_cta_form.rules.category_ids</target>
+                                    <callback>hide</callback>
+                                </action>
+                                <action name="1">
+                                    <target>requestdesk_blog_cta_form.requestdesk_blog_cta_form.rules.tag_ids</target>
+                                    <callback>hide</callback>
+                                </action>
+                                <action name="2">
+                                    <target>requestdesk_blog_cta_form.requestdesk_blog_cta_form.rules.post_ids</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="2">
+                            <value>default</value>
                             <actions>
                                 <action name="0">
                                     <target>requestdesk_blog_cta_form.requestdesk_blog_cta_form.rules.category_ids</target>

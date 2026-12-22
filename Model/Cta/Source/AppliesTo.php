@@ -32,6 +32,7 @@ class AppliesTo implements OptionSourceInterface
         return [
             ['value' => Cta::APPLIES_TO_ALL, 'label' => __('All posts')],
             ['value' => Cta::APPLIES_TO_SELECTED, 'label' => __('Selected categories, tags or posts')],
+            ['value' => Cta::APPLIES_TO_DEFAULT, 'label' => __('Default: posts with no other call to action')],
         ];
     }
 }

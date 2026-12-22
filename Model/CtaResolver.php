@@ -60,7 +60,12 @@ class CtaResolver
 
         $categoryIds = null;
         $tagIds = null;
+        $default = null;
         foreach ($live as $cta) {
+            if ($cta->getData('applies_to') === Cta::APPLIES_TO_DEFAULT) {
+                $default ??= $cta;
+                continue;
+            }
             if ($cta->getData('applies_to') === Cta::APPLIES_TO_ALL) {
                 return $cta;
             }
@@ -75,7 +80,7 @@ class CtaResolver
             }
         }
 
-        return null;
+        return $default;
     }
 
     /**

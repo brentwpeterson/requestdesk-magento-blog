@@ -55,6 +55,7 @@ with a heading, text, a button and an optional image. It is added to the post wh
 the page loads, so the post's own content never changes.
 - **Where it shows:** all posts, or posts in chosen categories, with chosen tags, or
   picked one by one. A post matching any of them gets it
+- **Default:** one can be set to fill in on every post that no other one matches
 - **When it shows:** optional start and end dates. A cron job that runs every minute
   clears the cached pages when a date passes
 - **Position:** after a set paragraph, halfway, before the Q&A, or at the end. It
