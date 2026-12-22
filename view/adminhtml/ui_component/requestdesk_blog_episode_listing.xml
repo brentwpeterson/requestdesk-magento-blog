@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * RequestDesk Blog Podcast Episode Grid UI Component
+ *
+ * @category  RequestDesk
+ * @package   RequestDesk_Blog
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">requestdesk_blog_episode_listing.requestdesk_blog_episode_listing_data_source</item>
+        </item>
+        <item name="buttons" xsi:type="array">
+            <item name="add" xsi:type="array">
+                <item name="name" xsi:type="string">add</item>
+                <item name="label" xsi:type="string" translate="true">Add New Episode</item>
+                <item name="class" xsi:type="string">primary</item>
+                <item name="url" xsi:type="string">requestdesk_blog/post/edit</item>
+            </item>
+        </item>
+    </argument>
+
+    <settings>
+        <spinner>requestdesk_blog_episode_columns</spinner>
+        <deps>
+            <dep>requestdesk_blog_episode_listing.requestdesk_blog_episode_listing_data_source</dep>
+        </deps>
+    </settings>
+
+    <dataSource name="requestdesk_blog_episode_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">post_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>RequestDesk_Blog::podcasts</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider"
+                      name="requestdesk_blog_episode_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>post_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filterSearch name="fulltext"/>
+        <filters name="listing_filters"/>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+
+    <columns name="requestdesk_blog_episode_columns">
+        <selectionsColumn name="ids" sortOrder="10">
+            <settings>
+                <indexField>post_id</indexField>
+            </settings>
+        </selectionsColumn>
+
+        <column name="post_id" sortOrder="20">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Post ID</label>
+            </settings>
+        </column>
+
+        <column name="title" sortOrder="30">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Title</label>
+            </settings>
+        </column>
+
+        <column name="show_id" component="Magento_Ui/js/grid/columns/select" sortOrder="40">
+            <settings>
+                <options class="RequestDesk\Blog\Model\Podcast\Source\Shows"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Show</label>
+            </settings>
+        </column>
+
+        <column name="season" sortOrder="50">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Season</label>
+            </settings>
+        </column>
+
+        <column name="episode_number" sortOrder="60">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Episode</label>
+            </settings>
+        </column>
+
+        <column name="guest" sortOrder="70">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Guest</label>
+            </settings>
+        </column>
+
+        <column name="status" component="Magento_Ui/js/grid/columns/select" sortOrder="80">
+            <settings>
+                <options class="RequestDesk\Blog\Model\Post\Source\IsActive"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Status</label>
+            </settings>
+        </column>
+
+        <column name="created_at" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date" sortOrder="90">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Published</label>
+                <sorting>desc</sorting>
+            </settings>
+        </column>
+
+        <actionsColumn name="actions" class="RequestDesk\Blog\Ui\Component\Listing\Column\EpisodeActions" sortOrder="200">
+            <settings>
+                <indexField>post_id</indexField>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

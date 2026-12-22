@@ -231,6 +231,111 @@
         </field>
     </fieldset>
 
+    <fieldset name="podcast_episode">
+        <settings>
+            <label translate="true">Podcast Episode</label>
+            <collapsible>true</collapsible>
+        </settings>
+
+        <field name="podcast_show_id" sortOrder="10" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Show</label>
+                <notice translate="true">Choose a show to put this post on the podcast page. Manage the list under Content &gt; RequestDesk Blog &gt; Podcast Shows.</notice>
+                <dataScope>podcast.show_id</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="RequestDesk\Blog\Model\Podcast\Source\PostShow"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+
+        <field name="podcast_season" sortOrder="20" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="validate-digits" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Season</label>
+                <visible>false</visible>
+                <dataScope>podcast.season</dataScope>
+                <imports>
+                    <link name="visible">${ $.provider }:data.podcast.show_id</link>
+                </imports>
+            </settings>
+        </field>
+
+        <field name="podcast_episode_number" sortOrder="30" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="validate-digits" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Episode Number</label>
+                <visible>false</visible>
+                <dataScope>podcast.episode_number</dataScope>
+                <imports>
+                    <link name="visible">${ $.provider }:data.podcast.show_id</link>
+                </imports>
+            </settings>
+        </field>
+
+        <field name="podcast_guest" sortOrder="40" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Guest</label>
+                <notice translate="true">Separate several names with commas.</notice>
+                <visible>false</visible>
+                <dataScope>podcast.guest</dataScope>
+                <imports>
+                    <link name="visible">${ $.provider }:data.podcast.show_id</link>
+                </imports>
+            </settings>
+        </field>
+
+        <field name="podcast_video_url" sortOrder="50" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Video Link</label>
+                <notice translate="true">YouTube or Vimeo address, or a video file. The player goes at the top of the page.</notice>
+                <visible>false</visible>
+                <dataScope>podcast.video_url</dataScope>
+                <imports>
+                    <link name="visible">${ $.provider }:data.podcast.show_id</link>
+                </imports>
+            </settings>
+        </field>
+
+        <field name="podcast_audio_url" sortOrder="60" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Audio Link</label>
+                <notice translate="true">Transistor share address, or an audio file.</notice>
+                <visible>false</visible>
+                <dataScope>podcast.audio_url</dataScope>
+                <imports>
+                    <link name="visible">${ $.provider }:data.podcast.show_id</link>
+                </imports>
+            </settings>
+        </field>
+
+        <field name="podcast_transcript" sortOrder="70" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Transcript</label>
+                <notice translate="true">Plain text. Leave an empty line between paragraphs. Readers open it under the post.</notice>
+                <visible>false</visible>
+                <dataScope>podcast.transcript</dataScope>
+                <imports>
+                    <link name="visible">${ $.provider }:data.podcast.show_id</link>
+                </imports>
+            </settings>
+        </field>
+    </fieldset>
+
     <fieldset name="call_to_action">
         <settings>
             <label translate="true">Call to Action</label>

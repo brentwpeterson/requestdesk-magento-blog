@@ -22,6 +22,8 @@ use RequestDesk\Blog\Api\PostRepositoryInterface;
 use RequestDesk\Blog\Model\AuthorResolver;
 use RequestDesk\Blog\Model\BlogCache;
 use RequestDesk\Blog\Model\Config;
+use RequestDesk\Blog\Model\Podcast\EpisodeStorage;
+use RequestDesk\Blog\Model\PodcastConfig;
 use RequestDesk\Blog\Model\PostCategoryResolver;
 use RequestDesk\Blog\Model\PostContent;
 
@@ -74,6 +76,8 @@ class PostList extends Template implements IdentityInterface
      * @param Config $config
      * @param PostCategoryResolver $categoryResolver
      * @param array $data
+     * @param PodcastConfig|null $podcastConfig set in di.xml
+     * @param EpisodeStorage|null $episodeStorage set in di.xml
      */
     public function __construct(
         Context $context,
@@ -85,7 +89,9 @@ class PostList extends Template implements IdentityInterface
         private readonly PostContent $postContent,
         private readonly Config $config,
         protected readonly PostCategoryResolver $categoryResolver,
-        array $data = []
+        array $data = [],
+        private readonly ?PodcastConfig $podcastConfig = null,
+        private readonly ?EpisodeStorage $episodeStorage = null
     ) {
         parent::__construct($context, $data);
     }
@@ -207,6 +213,12 @@ class PostList extends Template implements IdentityInterface
      */
     protected function loadPostResults(?int $pageSize, ?int $currentPage): PostSearchResultsInterface
     {
+        // Must come first: the builder below is shared and create() empties it.
+        $episodeIds = $this->podcastConfig?->isExcludedFromBlog() ? ($this->episodeStorage?->getPostIds() ?? []) : [];
+        if ($episodeIds !== []) {
+            $this->searchCriteriaBuilder->addFilter(PostInterface::POST_ID, $episodeIds, 'nin');
+        }
+
         return $this->postRepository->getList($this->buildListCriteria(null, $pageSize, $currentPage));
     }
 

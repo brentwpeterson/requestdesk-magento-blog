@@ -332,4 +332,40 @@
             <column name="cta_id"/>
         </constraint>
     </table>
+
+    <!-- Podcast shows: the groups on the podcast page. -->
+    <table name="requestdesk_blog_podcast_show" resource="default" engine="innodb" comment="RequestDesk Blog Podcast Shows">
+        <column xsi:type="int" name="show_id" unsigned="true" nullable="false" identity="true" comment="Show ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Name"/>
+        <column xsi:type="text" name="description" nullable="true" comment="Description"/>
+        <column xsi:type="smallint" name="status" unsigned="true" nullable="false" default="1" comment="Status (0=Disabled, 1=Enabled)"/>
+        <column xsi:type="int" name="sort_order" unsigned="true" nullable="false" default="0" comment="Order on the page, lowest first"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="show_id"/>
+        </constraint>
+    </table>
+
+    <!-- A post with a row here is a podcast episode. -->
+    <table name="requestdesk_blog_podcast_episode" resource="default" engine="innodb" comment="RequestDesk Blog Podcast Episodes">
+        <column xsi:type="int" name="post_id" unsigned="true" nullable="false" identity="false" comment="Post ID"/>
+        <column xsi:type="int" name="show_id" unsigned="true" nullable="false" identity="false" comment="Show ID"/>
+        <column xsi:type="smallint" name="season" unsigned="true" nullable="true" identity="false" comment="Season"/>
+        <column xsi:type="int" name="episode_number" unsigned="true" nullable="true" identity="false" comment="Episode Number"/>
+        <column xsi:type="text" name="guest" nullable="true" comment="Guest names, comma-separated"/>
+        <column xsi:type="text" name="video_url" nullable="true" comment="Video Link"/>
+        <column xsi:type="text" name="audio_url" nullable="true" comment="Audio Link"/>
+        <column xsi:type="mediumtext" name="transcript" nullable="true" comment="Transcript, plain text"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="post_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="REQUESTDESK_BLOG_PODCAST_EPISODE_POST"
+                    table="requestdesk_blog_podcast_episode" column="post_id"
+                    referenceTable="requestdesk_blog_post" referenceColumn="post_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="REQUESTDESK_BLOG_PODCAST_EPISODE_SHOW"
+                    table="requestdesk_blog_podcast_episode" column="show_id"
+                    referenceTable="requestdesk_blog_podcast_show" referenceColumn="show_id" onDelete="CASCADE"/>
+        <index referenceId="REQUESTDESK_BLOG_PODCAST_EPISODE_SHOW_ID" indexType="btree">
+            <column name="show_id"/>
+        </index>
+    </table>
 </schema>

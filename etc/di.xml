@@ -71,6 +71,8 @@
                 <item name="requestdesk_blog_comment_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Comment\Grid\Collection</item>
                 <item name="requestdesk_blog_tag_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Tag\Grid\Collection</item>
                 <item name="requestdesk_blog_cta_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Cta\Grid\Collection</item>
+                <item name="requestdesk_blog_show_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Podcast\Show\Grid\Collection</item>
+                <item name="requestdesk_blog_episode_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Podcast\Episode\Grid\Collection</item>
                 <item name="requestdesk_blog_author_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Author\Grid\Collection</item>
                 <item name="requestdesk_blog_category_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Category\Grid\Collection</item>
             </argument>
@@ -226,6 +228,29 @@
         </arguments>
     </virtualType>
 
+    <!-- Podcast grids (registered in the CollectionFactory node above) -->
+    <virtualType name="RequestDesk\Blog\Model\ResourceModel\Podcast\Show\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">requestdesk_blog_podcast_show</argument>
+            <argument name="resourceModel" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Podcast\Show</argument>
+        </arguments>
+    </virtualType>
+    <type name="RequestDesk\Blog\Model\ResourceModel\Podcast\Episode\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">requestdesk_blog_podcast_episode</argument>
+            <argument name="resourceModel" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Post</argument>
+        </arguments>
+    </type>
+
+    <!-- Optional in the constructor, so a theme module that extends PostList keeps working. -->
+    <type name="RequestDesk\Blog\Block\PostList">
+        <arguments>
+            <argument name="podcastConfig" xsi:type="object">RequestDesk\Blog\Model\PodcastConfig</argument>
+            <argument name="episodeStorage" xsi:type="object">RequestDesk\Blog\Model\Podcast\EpisodeStorage</argument>
+        </arguments>
+    </type>
+
     <!--
         The author grid has no virtualType: RequestDesk\Blog\Model\ResourceModel\Author\Grid\Collection
         is a concrete class, because it adds the admin_user join. The category grid
@@ -257,6 +282,7 @@
                 <item name="requestdesk_blog_migrate_amasty" xsi:type="object">RequestDesk\Blog\Console\Command\MigrateAmastyCommand</item>
                 <item name="requestdesk_blog_migrate_amasty_categories" xsi:type="object">RequestDesk\Blog\Console\Command\MigrateAmastyCategoriesCommand</item>
                 <item name="requestdesk_blog_disable_comments" xsi:type="object">RequestDesk\Blog\Console\Command\DisableCommentsCommand</item>
+                <item name="requestdesk_blog_import_podcasts" xsi:type="object">RequestDesk\Blog\Console\Command\ImportPodcastsCommand</item>
                 <item name="requestdesk_blog_migrate_media" xsi:type="object">RequestDesk\Blog\Console\Command\MigrateMediaCommand</item>
                 <item name="requestdesk_blog_repair_schema" xsi:type="object">RequestDesk\Blog\Console\Command\RepairSchemaCommand</item>
                 <item name="requestdesk_blog_repair_content" xsi:type="object">RequestDesk\Blog\Console\Command\RepairContentCommand</item>

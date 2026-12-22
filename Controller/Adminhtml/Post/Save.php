@@ -23,6 +23,7 @@ use Magento\Framework\App\ResourceConnection;
 use RequestDesk\Blog\Api\Data\PostInterface;
 use RequestDesk\Blog\Api\PostRepositoryInterface;
 use RequestDesk\Blog\Api\QaLinkResolverInterface;
+use RequestDesk\Blog\Model\Podcast\EpisodeStorage;
 use RequestDesk\Blog\Model\PostCategoryResolver;
 use RequestDesk\Blog\Model\PostFactory;
 use RequestDesk\Blog\Model\TagResolver;
@@ -58,6 +59,7 @@ class Save extends Action
      * @param ResourceConnection $resource
      * @param ImageUploader $imageUploader
      * @param UploaderImagePath $uploaderImagePath
+     * @param EpisodeStorage $episodeStorage
      */
     public function __construct(
         Context $context,
@@ -69,7 +71,8 @@ class Save extends Action
         private readonly LoggerInterface $logger,
         private readonly ResourceConnection $resource,
         private readonly ImageUploader $imageUploader,
-        private readonly UploaderImagePath $uploaderImagePath
+        private readonly UploaderImagePath $uploaderImagePath,
+        private readonly EpisodeStorage $episodeStorage
     ) {
         parent::__construct($context);
         $this->postRepository = $postRepository;
@@ -98,6 +101,9 @@ class Save extends Action
             } else {
                 $post = $this->postFactory->create();
             }
+
+            // Checked first, so a wrong link stops the save before the post changes.
+            $episode = $this->episodeStorage->read((array)($data['podcast'] ?? []));
 
             $post->setTitle($data['title'] ?? '');
             $post->setContent($data['content'] ?? '');
@@ -130,7 +136,7 @@ class Save extends Action
             $this->postRepository->save($post);
 
             $savedId = (int)$post->getId();
-            $failed = $this->syncAssociations($savedId, $data);
+            $failed = $this->syncAssociations($savedId, $data, $episode);
             $this->touch($savedId);
 
             if ($failed === []) {
@@ -405,9 +411,10 @@ class Save extends Action
      *
      * @param int $postId
      * @param array $data
+     * @param array|null $episode from EpisodeStorage::read()
      * @return string[] Labels of the associations that could not be saved
      */
-    private function syncAssociations(int $postId, array $data): array
+    private function syncAssociations(int $postId, array $data, ?array $episode): array
     {
         $syncs = [
             'Categories' => fn () => $this->categoryResolver->syncForPost(
@@ -424,6 +431,10 @@ class Save extends Action
                 (array)($data['qa_ids'] ?? [])
             ),
         ];
+        // Only when the form sent the fieldset, so a save without it changes nothing.
+        if (array_key_exists('podcast', $data)) {
+            $syncs['Podcast episode'] = fn () => $this->episodeStorage->save($postId, $episode);
+        }
 
         $failed = [];
         foreach ($syncs as $label => $sync) {
