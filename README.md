@@ -987,6 +987,21 @@ Answer Engine Optimization (AEO) is the practice of structuring content so AI sy
 
 ## Changelog
 
+### 1.16.0 (unreleased)
+
+1.15.0 is reserved for the multi-website work, which is not released yet.
+
+- **New: podcasts.** A post becomes an episode when a show is chosen in its Podcast Episode section:
+  season, episode number, guest, video, audio and transcript, with the player on top of the post. A podcast
+  page lists the episodes by show, with a banner and an optional HubSpot form. Off until enabled at
+  Stores → Configuration → RequestDesk → Blog → Podcasts.
+- **New: `requestdesk:blog:import-podcasts`** turns the posts of a blog category into episodes. Addresses
+  and text stay as they are.
+- **New: calls to action.** Boxes made once and added to posts when the page loads, chosen by category,
+  tag or post, with a position, dates and a default for posts nothing else matches.
+- The post form keeps what was typed when a save is refused.
+- Run `bin/magento setup:upgrade` and `setup:di:compile`: there are new tables and constructor changes.
+
 ### 1.14.7 (2026-12-21)
 
 - `requestdesk:blog:migrate-amasty` now writes author avatars under `blog/`, where
