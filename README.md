@@ -49,6 +49,20 @@ This extension reuses native Magento constructs instead of inventing parallel on
 - **Tags** are a blog-owned taxonomy with their own admin grid
   (Content → RequestDesk Blog → Tags), tag archive pages, and schema keywords.
 
+### Calls to action
+Managed at Content → RequestDesk Blog → Calls to Action. A call to action is a box
+with a heading, text, a button and an optional image. It is added to the post when
+the page loads, so the post's own content never changes.
+- **Where it shows:** all posts, or posts in chosen categories, with chosen tags, or
+  picked one by one. A post matching any of them gets it
+- **When it shows:** optional start and end dates. A cron job that runs every minute
+  clears the cached pages when a date passes
+- **Position:** after a set paragraph, halfway, before the Q&A, or at the end. It
+  is never placed inside a list, table, quote or the Q&A
+- **Per post:** the post form's Call to Action field is Automatic (follow the rules),
+  None, or one named call to action
+- One per post. When several match, the lowest priority number wins, then the newest
+
 ### Comments
 - Guest comment form with form-key CSRF protection and a honeypot spam guard
 - Moderation grid (pending / approved / spam) with mass Approve / Spam / Delete
