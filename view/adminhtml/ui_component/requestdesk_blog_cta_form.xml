@@ -19,10 +19,10 @@
 
     <settings>
         <buttons>
-            <button name="back" class="RequestDesk\Blog\Block\Adminhtml\Cta\Edit\BackButton"/>
+            <button name="back" class="RequestDesk\Blog\Block\Adminhtml\Tag\Edit\BackButton"/>
             <button name="delete" class="RequestDesk\Blog\Block\Adminhtml\Cta\Edit\DeleteButton"/>
-            <button name="save" class="RequestDesk\Blog\Block\Adminhtml\Cta\Edit\SaveButton"/>
-            <button name="save_and_continue" class="RequestDesk\Blog\Block\Adminhtml\Cta\Edit\SaveAndContinueButton"/>
+            <button name="save" class="RequestDesk\Blog\Block\Adminhtml\Tag\Edit\SaveButton"/>
+            <button name="save_and_continue" class="RequestDesk\Blog\Block\Adminhtml\Tag\Edit\SaveAndContinueButton"/>
         </buttons>
         <namespace>requestdesk_blog_cta_form</namespace>
         <dataScope>data</dataScope>
