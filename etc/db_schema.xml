@@ -43,7 +43,7 @@
         <column xsi:type="smallint" name="comments_enabled" unsigned="true" nullable="false" default="0" comment="Comments Enabled (0=No, 1=Yes)"/>
         <column xsi:type="varchar" name="author" nullable="true" length="255" comment="Author Name (legacy free-text fallback)"/>
         <column xsi:type="int" name="author_id" unsigned="true" nullable="true" comment="Author (requestdesk_blog_author.author_id)"/>
-        <column xsi:type="int" name="cta_id" unsigned="true" nullable="true" comment="Call to action (NULL = follow the rules, 0 = none), see Model\Cta"/>
+        <column xsi:type="int" name="cta_id" unsigned="true" nullable="true" comment="Call to action (NULL = follow the rules, 0 = none)"/>
         <column xsi:type="int" name="store_id" unsigned="true" nullable="false" default="0" comment="Store ID"/>
         <!-- RequestDesk Sync Fields -->
         <column xsi:type="varchar" name="requestdesk_post_id" nullable="true" length="50" comment="RequestDesk Post ID"/>
@@ -310,14 +310,14 @@
         <column xsi:type="int" name="cta_id" unsigned="true" nullable="false" identity="true" comment="Call to Action ID"/>
         <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Name, admin only"/>
         <column xsi:type="smallint" name="status" unsigned="true" nullable="false" default="1" comment="Status (0=Disabled, 1=Enabled)"/>
-        <column xsi:type="smallint" name="is_live" unsigned="true" nullable="false" default="0" comment="Last live state seen, see Cron\RefreshCtas"/>
+        <column xsi:type="smallint" name="is_live" unsigned="true" nullable="false" default="0" comment="Last live state seen by the cron"/>
         <column xsi:type="varchar" name="heading" nullable="false" length="255" comment="Heading"/>
         <column xsi:type="text" name="body" nullable="true" comment="Text"/>
         <column xsi:type="varchar" name="button_label" nullable="false" length="255" comment="Button Text"/>
         <column xsi:type="varchar" name="button_url" nullable="false" length="2048" comment="Button Link"/>
         <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Image Path"/>
         <column xsi:type="varchar" name="image_alt" nullable="true" length="255" comment="Image Alt Text"/>
-        <column xsi:type="varchar" name="placement" nullable="false" length="20" default="middle" comment="Position in the post, see Model\Cta"/>
+        <column xsi:type="varchar" name="placement" nullable="false" length="20" default="middle" comment="Position in the post"/>
         <column xsi:type="smallint" name="paragraph_number" unsigned="true" nullable="false" default="3" comment="Paragraph the after_paragraph position follows"/>
         <column xsi:type="varchar" name="applies_to" nullable="false" length="20" default="all" comment="all or selected"/>
         <column xsi:type="text" name="category_ids" nullable="true" comment="Blog category IDs, comma-separated"/>
