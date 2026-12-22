@@ -57,8 +57,8 @@ $renderImage = static function (array $episode, bool $eager) use ($escaper): str
     .rd-pod__latest .rd-pod__button { display: inline-flex; width: auto; text-decoration: none; }
     .rd-pod a.rd-pod__title { color: #111827; text-decoration: none; }
     .rd-pod a.rd-pod__title:hover { text-decoration: underline; }
-    .rd-pod__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
-    .rd-pod__card { display: flex; flex-direction: column; margin: 0; border: 1px solid #e5e7eb; border-radius: .75rem; overflow: hidden; background: #fff; }
+    .rd-pod__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; }
+    .rd-pod__card { display: flex; flex-direction: column; border: 1px solid #e5e7eb; border-radius: .75rem; overflow: hidden; background: #fff; }
     .rd-pod__card-text { padding: 1rem; }
     .rd-pod__card h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
     @media (min-width: 768px) {
@@ -66,7 +66,8 @@ $renderImage = static function (array $episode, bool $eager) use ($escaper): str
         .rd-pod__latest .rd-pod__image { height: 100%; }
     }
     @media (min-width: 1024px) {
-        .rd-pod__banner--form { min-height: 28rem; padding-bottom: 0; }
+        .rd-pod__banner--form { min-height: 36rem; aspect-ratio: 2 / 1; padding-bottom: 0; }
+        .rd-pod__banner--form picture, .rd-pod__banner--form picture img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: left; }
         .rd-pod__banner--form .rd-pod__form { position: absolute; top: 50%; right: 2.5%; transform: translateY(-50%); width: 26%; min-width: 20rem; max-width: 27.5rem; max-height: calc(100% - 2rem); overflow: auto; margin: 0; }
     }
 </style>
@@ -123,18 +124,19 @@ $renderImage = static function (array $episode, bool $eager) use ($escaper): str
                 <?php if ($show['description'] !== ''): ?>
                     <p class="rd-pod__about"><?= $escaper->escapeHtml($show['description']) ?></p>
                 <?php endif; ?>
-                <ul class="rd-pod__grid">
+                <?php /* Not a ul: themes style every li in the content area with a bullet. */ ?>
+                <div class="rd-pod__grid" role="list">
                     <?php foreach ($show['episodes'] as $episode): ?>
                         <?php $number = $block->getNumberLabel($episode); ?>
-                        <li class="rd-pod__card" data-rd-episode="<?= (int) $episode['post_id'] ?>">
+                        <div class="rd-pod__card" role="listitem" data-rd-episode="<?= (int) $episode['post_id'] ?>">
                             <a class="rd-pod__image" href="<?= $escaper->escapeUrl($episode['url']) ?>" tabindex="-1" aria-hidden="true"><?= /* @noEscape */ $renderImage($episode, false) ?></a>
                             <div class="rd-pod__card-text">
                                 <p class="rd-pod__meta"><?= $escaper->escapeHtml($number !== '' ? $number : $block->getDateLabel($episode)) ?></p>
                                 <h3><a class="rd-pod__title" href="<?= $escaper->escapeUrl($episode['url']) ?>"><?= $escaper->escapeHtml($episode['title']) ?></a></h3>
                             </div>
-                        </li>
+                        </div>
                     <?php endforeach; ?>
-                </ul>
+                </div>
             </section>
         <?php endforeach; ?>
     </div>
