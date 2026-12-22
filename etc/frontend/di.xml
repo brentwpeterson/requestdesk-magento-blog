@@ -36,6 +36,12 @@
     <type name="Magento\Framework\App\RouterList">
         <arguments>
             <argument name="routerList" xsi:type="array">
+                <!-- Before url_rewrite (20): the podcast page can use a category's address. -->
+                <item name="requestdesk_blog_podcast" xsi:type="array">
+                    <item name="class" xsi:type="string">RequestDesk\Blog\Controller\PodcastRouter</item>
+                    <item name="disable" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">15</item>
+                </item>
                 <item name="requestdesk_blog" xsi:type="array">
                     <item name="class" xsi:type="string">RequestDesk\Blog\Controller\Router</item>
                     <item name="disable" xsi:type="boolean">false</item>

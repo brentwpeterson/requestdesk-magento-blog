@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * RequestDesk Blog - Podcast Page Layout (Luma and Hyva)
+ *
+ * @category  RequestDesk
+ * @package   RequestDesk_Blog
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- The template renders its own h1. -->
+        <referenceContainer name="page.main.title" remove="true"/>
+        <referenceBlock name="page.title" remove="true"/>
+
+        <referenceContainer name="content">
+            <block class="RequestDesk\Blog\Block\Podcast\Page"
+                   name="requestdesk.blog.podcast"
+                   template="RequestDesk_Blog::podcast/page.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

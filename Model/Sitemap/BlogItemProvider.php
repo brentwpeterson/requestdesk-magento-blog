@@ -19,6 +19,7 @@ use Magento\Sitemap\Model\SitemapItemInterface;
 use Magento\Sitemap\Model\SitemapItemInterfaceFactory;
 use Magento\Store\Model\ScopeInterface;
 use RequestDesk\Blog\Model\Config;
+use RequestDesk\Blog\Model\PodcastConfig;
 
 /**
  * Puts the blog into Magento's XML sitemap.
@@ -54,13 +55,15 @@ class BlogItemProvider implements ItemProviderInterface
      * @param BlogConfigReader $configReader
      * @param ScopeConfigInterface $scopeConfig
      * @param Config $config
+     * @param PodcastConfig $podcastConfig
      */
     public function __construct(
         private readonly ResourceConnection $resource,
         private readonly SitemapItemInterfaceFactory $itemFactory,
         private readonly BlogConfigReader $configReader,
         private readonly ScopeConfigInterface $scopeConfig,
-        private readonly Config $config
+        private readonly Config $config,
+        private readonly PodcastConfig $podcastConfig
     ) {
     }
 
@@ -92,6 +95,14 @@ class BlogItemProvider implements ItemProviderInterface
         $suffix = $this->config->getUrlSuffix($storeId);
 
         $items = [$this->item($prefix . $suffix, max(array_column($posts, 'updated_at')), $storeId)];
+
+        if ($this->podcastConfig->isPageEnabled($storeId)) {
+            $items[] = $this->item(
+                $this->podcastConfig->getUrlPath($storeId),
+                max(array_column($posts, 'updated_at')),
+                $storeId
+            );
+        }
 
         foreach ($posts as $post) {
             $urlKey = trim((string) $post['url_key']);

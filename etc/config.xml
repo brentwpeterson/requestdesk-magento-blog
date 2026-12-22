@@ -30,6 +30,13 @@
                 <url_prefix>blog</url_prefix>
                 <url_suffix></url_suffix>
             </seo>
+            <podcasts>
+                <enabled>0</enabled>
+                <url_path>podcasts</url_path>
+                <title>Podcast</title>
+                <exclude_from_blog>1</exclude_from_blog>
+                <hubspot_region>na1</hubspot_region>
+            </podcasts>
         </requestdesk_blog>
         <sitemap>
             <requestdesk_blog>

@@ -88,5 +88,33 @@
              sortOrder="14"
              action="requestdesk_blog/author/index"
              resource="RequestDesk_Blog::authors"/>
+
+        <!-- Calls to Action Submenu -->
+        <add id="RequestDesk_Blog::ctas_menu"
+             title="Calls to Action"
+             translate="title"
+             module="RequestDesk_Blog"
+             parent="RequestDesk_Blog::blog"
+             sortOrder="14"
+             action="requestdesk_blog/cta/index"
+             resource="RequestDesk_Blog::ctas"/>
+
+        <!-- Podcast Submenus -->
+        <add id="RequestDesk_Blog::podcast_episodes_menu"
+             title="Podcast Episodes"
+             translate="title"
+             module="RequestDesk_Blog"
+             parent="RequestDesk_Blog::blog"
+             sortOrder="15"
+             action="requestdesk_blog/podcast/index"
+             resource="RequestDesk_Blog::podcasts"/>
+        <add id="RequestDesk_Blog::podcast_shows_menu"
+             title="Podcast Shows"
+             translate="title"
+             module="RequestDesk_Blog"
+             parent="RequestDesk_Blog::blog"
+             sortOrder="16"
+             action="requestdesk_blog/show/index"
+             resource="RequestDesk_Blog::podcasts"/>
     </menu>
 </config>

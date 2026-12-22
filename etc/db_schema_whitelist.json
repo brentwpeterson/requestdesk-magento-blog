@@ -20,7 +20,8 @@
             "updated_at": true,
             "author_id": true,
             "comments_enabled": true,
-            "short_description": true
+            "short_description": true,
+            "cta_id": true
         },
         "index": {
             "REQUESTDESK_BLOG_POST_STATUS": true,
@@ -193,6 +194,66 @@
             "REQUESTDESK_BLOG_AUTHOR_URL_KEY": true,
             "REQUESTDESK_BLOG_AUTHOR_ADMIN_USER_ID": true,
             "REQUESTDESK_BLOG_AUTHOR_ADMIN_USER_ID_ADMIN_USER_USER_ID": true
+        }
+    },
+    "requestdesk_blog_cta": {
+        "column": {
+            "cta_id": true,
+            "name": true,
+            "status": true,
+            "is_live": true,
+            "heading": true,
+            "body": true,
+            "button_label": true,
+            "button_url": true,
+            "image": true,
+            "image_alt": true,
+            "placement": true,
+            "paragraph_number": true,
+            "applies_to": true,
+            "category_ids": true,
+            "tag_ids": true,
+            "post_ids": true,
+            "start_at": true,
+            "end_at": true,
+            "sort_order": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "requestdesk_blog_podcast_show": {
+        "column": {
+            "show_id": true,
+            "name": true,
+            "description": true,
+            "status": true,
+            "sort_order": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "requestdesk_blog_podcast_episode": {
+        "column": {
+            "post_id": true,
+            "show_id": true,
+            "season": true,
+            "episode_number": true,
+            "guest": true,
+            "video_url": true,
+            "audio_url": true,
+            "transcript": true
+        },
+        "index": {
+            "REQUESTDESK_BLOG_PODCAST_EPISODE_SHOW_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_2F54B704C36FF3A4B1F2E5CC46B9B014": true,
+            "FK_5DC3F4CA9EDD52070B3414181E7C3BF9": true
         }
     }
 }

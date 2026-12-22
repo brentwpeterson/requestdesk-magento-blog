@@ -23,6 +23,10 @@ use RequestDesk\Blog\Model\BlogCache;
 use RequestDesk\Blog\Model\Comment;
 use RequestDesk\Blog\Model\CommentManager;
 use RequestDesk\Blog\Model\Config;
+use RequestDesk\Blog\Model\Cta\Injector as CtaInjector;
+use RequestDesk\Blog\Model\CtaResolver;
+use RequestDesk\Blog\Model\Podcast\EpisodeStorage;
+use RequestDesk\Blog\Model\Podcast\Player;
 use RequestDesk\Blog\Model\PostCategoryResolver;
 use RequestDesk\Blog\Model\TagResolver;
 
@@ -48,6 +52,10 @@ class PostView extends Template implements IdentityInterface
      * @param \RequestDesk\Blog\Model\PostContent $postContent
      * @param Config $config
      * @param AdjacentPostFinder $adjacentPostFinder
+     * @param CtaResolver $ctaResolver
+     * @param CtaInjector $ctaInjector
+     * @param EpisodeStorage $episodeStorage
+     * @param Player $player
      * @param array $data
      */
     public function __construct(
@@ -62,6 +70,10 @@ class PostView extends Template implements IdentityInterface
         private readonly \RequestDesk\Blog\Model\PostContent $postContent,
         private readonly Config $config,
         private readonly AdjacentPostFinder $adjacentPostFinder,
+        private readonly CtaResolver $ctaResolver,
+        private readonly CtaInjector $ctaInjector,
+        private readonly EpisodeStorage $episodeStorage,
+        private readonly Player $player,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -88,14 +100,95 @@ class PostView extends Template implements IdentityInterface
     }
 
     /**
-     * The post body, unescaped and with directives resolved, ready to echo.
+     * The post body, unescaped and with directives resolved, with the post's
+     * call to action and, on a podcast episode, the player and transcript in
+     * place, ready to echo.
      *
      * @return string
      */
     public function getRenderedContent(): string
     {
         $post = $this->getPost();
-        return $post !== null ? $this->postContent->render($post->getContent()) : '';
+        if ($post === null) {
+            return '';
+        }
+
+        return $this->addEpisode($post, $this->postContent->render($post->getContent()));
+    }
+
+    /**
+     * Add the call to action, and on an episode the player above and the transcript below.
+     *
+     * @param PostInterface $post
+     * @param string $html
+     * @return string
+     */
+    private function addEpisode(PostInterface $post, string $html): string
+    {
+        try {
+            $episode = $this->episodeStorage->getForPost((int) $post->getPostId());
+            if ($episode === null) {
+                return $this->addCta($post, $html);
+            }
+
+            $video = $this->player->video((string) $episode['video_url']);
+            $header = $this->getLayout()->createBlock(Template::class)
+                ->setTemplate('RequestDesk_Blog::post/episode.phtml')
+                ->setData('episode', $episode)
+                ->setData('title', (string) $post->getTitle())
+                ->setData('video', $video)
+                ->setData('audio', $this->player->audio((string) $episode['audio_url']))
+                ->toHtml();
+            $transcript = (string) $episode['transcript'] !== ''
+                ? $this->getLayout()->createBlock(Template::class)
+                    ->setTemplate('RequestDesk_Blog::post/transcript.phtml')
+                    ->setData('transcript', $episode['transcript'])
+                    ->toHtml()
+                : '';
+        } catch (\Throwable $e) {
+            // The text is worth more than the player: show the post as written.
+            $this->_logger->error('RequestDesk Blog: could not add the podcast player', ['exception' => $e]);
+            return $this->addCta($post, $html);
+        }
+
+        $body = $header !== '' ? $this->player->removeEmbedded($html, (string) $episode['video_url']) : $html;
+
+        return $header . $this->addCta($post, $body) . $transcript;
+    }
+
+    /**
+     * Put the post's call to action, if it has one, into the rendered body.
+     *
+     * @param PostInterface $post
+     * @param string $html
+     * @return string
+     */
+    private function addCta(PostInterface $post, string $html): string
+    {
+        try {
+            $choice = $post->getData('cta_id');
+            $cta = $this->ctaResolver->resolve((int) $post->getPostId(), $choice !== null ? (int) $choice : null);
+            if ($cta === null) {
+                return $html;
+            }
+
+            $snippet = $this->getLayout()->createBlock(Template::class)
+                ->setTemplate('RequestDesk_Blog::post/cta.phtml')
+                ->setData('cta', $cta)
+                ->setData('image_url', ImageUrl::resolve((string) $cta->getData('image'), $this->storeManager))
+                ->toHtml();
+
+            return $this->ctaInjector->inject(
+                $html,
+                $snippet,
+                (string) $cta->getData('placement'),
+                (int) $cta->getData('paragraph_number')
+            );
+        } catch (\Throwable $e) {
+            // A broken call to action must not cost the reader the post.
+            $this->_logger->error('RequestDesk Blog: could not add the call to action', ['exception' => $e]);
+            return $html;
+        }
     }
 
     /**

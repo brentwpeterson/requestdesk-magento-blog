@@ -20,6 +20,7 @@ use Magento\Framework\App\Request\DataPersistorInterface;
 use RequestDesk\Blog\Model\ImagePreview;
 use Magento\Ui\DataProvider\AbstractDataProvider;
 use RequestDesk\Blog\Api\QaLinkResolverInterface;
+use RequestDesk\Blog\Model\Podcast\EpisodeStorage;
 use RequestDesk\Blog\Model\PostCategoryResolver;
 use RequestDesk\Blog\Model\ResourceModel\Post\CollectionFactory;
 use RequestDesk\Blog\Model\TagResolver;
@@ -46,6 +47,7 @@ class DataProvider extends AbstractDataProvider
      * @param TagResolver $tagResolver
      * @param QaLinkResolverInterface $qaLinkResolver
      * @param ImagePreview $imagePreview
+     * @param EpisodeStorage $episodeStorage
      * @param array $meta
      * @param array $data
      */
@@ -59,6 +61,7 @@ class DataProvider extends AbstractDataProvider
         private readonly TagResolver $tagResolver,
         private readonly QaLinkResolverInterface $qaLinkResolver,
         private readonly ImagePreview $imagePreview,
+        private readonly EpisodeStorage $episodeStorage,
         array $meta = [],
         array $data = []
     ) {
@@ -92,6 +95,11 @@ class DataProvider extends AbstractDataProvider
             $this->loadedData[$postId]['comments_enabled'] = (string) (int) $post->getData('comments_enabled');
             // NULL (store default) as '', the value of the select's "Use store default".
             $this->loadedData[$postId]['meta_robots'] = (string) $post->getData('meta_robots');
+            // NULL (follow the rules) as '', and 0 (none) as "0", see Model\Cta.
+            $this->loadedData[$postId]['cta_id'] = (string) $post->getData('cta_id');
+            // Every value a string, for the same strict match; no show is ''.
+            $this->loadedData[$postId]['podcast'] =
+                array_map('strval', $this->episodeStorage->getForPost($postId) ?? ['show_id' => '']);
             // Ids as STRINGS: the form renders every option value as a string
             // ("11") and the multiselect matches strictly, so int ids left the
             // saved categories, tags and Q&A pairs unselected on edit.

@@ -136,6 +136,92 @@
                 </field>
             </group>
 
+            <group id="podcasts" translate="label" type="text" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Podcasts</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Podcast Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Yes puts the podcast page at the address below, even when a category or page already uses it. No gives the address back.</comment>
+                </field>
+
+                <field id="url_path" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Page Address</label>
+                    <comment>"podcasts" puts the page at /podcasts.</comment>
+                </field>
+
+                <field id="exclude_from_blog" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Keep Episodes off the Blog List</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Yes shows episodes on the podcast page only. Their own addresses do not change.</comment>
+                </field>
+
+                <field id="title" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Podcast Name</label>
+                    <comment>The page heading, and the name search engines read.</comment>
+                </field>
+
+                <field id="intro" translate="label comment" type="textarea" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Introduction</label>
+                    <comment>Plain text under the heading.</comment>
+                </field>
+
+                <field id="meta_title" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Meta Title</label>
+                </field>
+
+                <field id="meta_description" translate="label comment" type="textarea" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Meta Description</label>
+                </field>
+
+                <field id="banner_image" translate="label comment" type="image" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Banner Image</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                    <upload_dir config="system/filesystem/media" scope_info="1">requestdesk/blog/podcast</upload_dir>
+                    <base_url type="media" scope_info="1">requestdesk/blog/podcast</base_url>
+                    <comment>Wide picture for desktop. JPG, PNG or GIF.</comment>
+                </field>
+
+                <field id="banner_image_mobile" translate="label comment" type="image" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Banner Image for Phones</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                    <upload_dir config="system/filesystem/media" scope_info="1">requestdesk/blog/podcast</upload_dir>
+                    <base_url type="media" scope_info="1">requestdesk/blog/podcast</base_url>
+                    <comment>Leave empty to use the desktop picture.</comment>
+                </field>
+
+                <field id="banner_alt" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Banner Description</label>
+                    <comment>What the picture says, for people who cannot see it.</comment>
+                </field>
+
+                <field id="banner_color" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Banner Background Color</label>
+                    <comment>Shows behind the form on phones. A hex color such as #E2520E.</comment>
+                </field>
+
+                <field id="form_heading" translate="label comment" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Form Heading</label>
+                </field>
+
+                <field id="form_text" translate="label comment" type="text" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Form Text</label>
+                </field>
+
+                <field id="hubspot_portal_id" translate="label comment" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>HubSpot Portal ID</label>
+                    <comment>The form shows in the banner once the portal and form IDs are both set.</comment>
+                </field>
+
+                <field id="hubspot_form_id" translate="label comment" type="text" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>HubSpot Form ID</label>
+                </field>
+
+                <field id="hubspot_region" translate="label comment" type="text" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>HubSpot Region</label>
+                    <comment>"na1" or "eu1", from the embed code HubSpot gives for the form.</comment>
+                </field>
+            </group>
+
         </section>
 
         <!--

@@ -13,6 +13,7 @@ namespace RequestDesk\Blog\Model;
 use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\UrlInterface;
 use RequestDesk\Blog\Block\ArchiveUrl;
+use RequestDesk\Blog\Model\Podcast\EpisodeStorage;
 
 /**
  * Links blog posts to blog categories (requestdesk_blog_category).
@@ -34,12 +35,16 @@ class PostCategoryResolver
      * @param UrlInterface $urlBuilder
      * @param Config $config
      * @param BlogCache $blogCache
+     * @param PodcastConfig $podcastConfig
+     * @param EpisodeStorage $episodeStorage
      */
     public function __construct(
         private readonly ResourceConnection $resource,
         private readonly UrlInterface $urlBuilder,
         private readonly Config $config,
-        private readonly BlogCache $blogCache
+        private readonly BlogCache $blogCache,
+        private readonly PodcastConfig $podcastConfig,
+        private readonly EpisodeStorage $episodeStorage
     ) {
     }
 
@@ -138,6 +143,16 @@ class PostCategoryResolver
             ->from($this->resource->getTableName(self::LINK_TABLE), ['post_id'])
             ->where('category_id = ?', $categoryId);
         return array_map('intval', $connection->fetchCol($select));
+    }
+
+    /**
+     * Posts the main blog list leaves out: podcast episodes, while the setting says so.
+     *
+     * @return int[]
+     */
+    public function getPostIdsKeptOffTheList(): array
+    {
+        return $this->podcastConfig->isExcludedFromBlog() ? $this->episodeStorage->getPostIds() : [];
     }
 
     /**

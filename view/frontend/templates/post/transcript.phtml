@@ -1,0 +1,18 @@
+<?php
+/**
+ * RequestDesk Blog - a podcast episode's transcript, closed until opened
+ *
+ * Styled in post/episode.phtml, which always comes with it.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$paragraphs = preg_split('/\R\s*\R/u', trim((string) $block->getData('transcript'))) ?: [];
+?>
+<details class="rd-transcript">
+    <summary><?= $escaper->escapeHtml(__('Transcript')) ?></summary>
+    <?php foreach ($paragraphs as $paragraph): ?>
+        <p><?= /* @noEscape */ nl2br($escaper->escapeHtml($paragraph)) ?></p>
+    <?php endforeach; ?>
+</details>

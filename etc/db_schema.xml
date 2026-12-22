@@ -43,6 +43,7 @@
         <column xsi:type="smallint" name="comments_enabled" unsigned="true" nullable="false" default="0" comment="Comments Enabled (0=No, 1=Yes)"/>
         <column xsi:type="varchar" name="author" nullable="true" length="255" comment="Author Name (legacy free-text fallback)"/>
         <column xsi:type="int" name="author_id" unsigned="true" nullable="true" comment="Author (requestdesk_blog_author.author_id)"/>
+        <column xsi:type="int" name="cta_id" unsigned="true" nullable="true" comment="Call to action (NULL = follow the rules, 0 = none)"/>
         <column xsi:type="int" name="store_id" unsigned="true" nullable="false" default="0" comment="Store ID"/>
         <!-- RequestDesk Sync Fields -->
         <column xsi:type="varchar" name="requestdesk_post_id" nullable="true" length="50" comment="RequestDesk Post ID"/>
@@ -303,4 +304,68 @@
         </index>
     </table>
 
+
+    <!-- Calls to action. Shown inside posts, never stored in them. -->
+    <table name="requestdesk_blog_cta" resource="default" engine="innodb" comment="RequestDesk Blog Calls to Action">
+        <column xsi:type="int" name="cta_id" unsigned="true" nullable="false" identity="true" comment="Call to Action ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Name, admin only"/>
+        <column xsi:type="smallint" name="status" unsigned="true" nullable="false" default="1" comment="Status (0=Disabled, 1=Enabled)"/>
+        <column xsi:type="smallint" name="is_live" unsigned="true" nullable="false" default="0" comment="Last live state seen by the cron"/>
+        <column xsi:type="varchar" name="heading" nullable="false" length="255" comment="Heading"/>
+        <column xsi:type="text" name="body" nullable="true" comment="Text"/>
+        <column xsi:type="varchar" name="button_label" nullable="false" length="255" comment="Button Text"/>
+        <column xsi:type="varchar" name="button_url" nullable="false" length="2048" comment="Button Link"/>
+        <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Image Path"/>
+        <column xsi:type="varchar" name="image_alt" nullable="true" length="255" comment="Image Alt Text"/>
+        <column xsi:type="varchar" name="placement" nullable="false" length="20" default="middle" comment="Position in the post"/>
+        <column xsi:type="smallint" name="paragraph_number" unsigned="true" nullable="false" default="3" comment="Paragraph the after_paragraph position follows"/>
+        <column xsi:type="varchar" name="applies_to" nullable="false" length="20" default="all" comment="all or selected"/>
+        <column xsi:type="text" name="category_ids" nullable="true" comment="Blog category IDs, comma-separated"/>
+        <column xsi:type="text" name="tag_ids" nullable="true" comment="Tag IDs, comma-separated"/>
+        <column xsi:type="text" name="post_ids" nullable="true" comment="Post IDs, comma-separated"/>
+        <column xsi:type="datetime" name="start_at" nullable="true" comment="Shows from (UTC)"/>
+        <column xsi:type="datetime" name="end_at" nullable="true" comment="Shows until (UTC)"/>
+        <column xsi:type="int" name="sort_order" unsigned="true" nullable="false" default="0" comment="Priority, lowest wins"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="cta_id"/>
+        </constraint>
+    </table>
+
+    <!-- Podcast shows: the groups on the podcast page. -->
+    <table name="requestdesk_blog_podcast_show" resource="default" engine="innodb" comment="RequestDesk Blog Podcast Shows">
+        <column xsi:type="int" name="show_id" unsigned="true" nullable="false" identity="true" comment="Show ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Name"/>
+        <column xsi:type="text" name="description" nullable="true" comment="Description"/>
+        <column xsi:type="smallint" name="status" unsigned="true" nullable="false" default="1" comment="Status (0=Disabled, 1=Enabled)"/>
+        <column xsi:type="int" name="sort_order" unsigned="true" nullable="false" default="0" comment="Order on the page, lowest first"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="show_id"/>
+        </constraint>
+    </table>
+
+    <!-- A post with a row here is a podcast episode. -->
+    <table name="requestdesk_blog_podcast_episode" resource="default" engine="innodb" comment="RequestDesk Blog Podcast Episodes">
+        <column xsi:type="int" name="post_id" unsigned="true" nullable="false" identity="false" comment="Post ID"/>
+        <column xsi:type="int" name="show_id" unsigned="true" nullable="false" identity="false" comment="Show ID"/>
+        <column xsi:type="smallint" name="season" unsigned="true" nullable="true" identity="false" comment="Season"/>
+        <column xsi:type="int" name="episode_number" unsigned="true" nullable="true" identity="false" comment="Episode Number"/>
+        <column xsi:type="text" name="guest" nullable="true" comment="Guest names, comma-separated"/>
+        <column xsi:type="text" name="video_url" nullable="true" comment="Video Link"/>
+        <column xsi:type="text" name="audio_url" nullable="true" comment="Audio Link"/>
+        <column xsi:type="mediumtext" name="transcript" nullable="true" comment="Transcript, plain text"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="post_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="REQUESTDESK_BLOG_PODCAST_EPISODE_POST"
+                    table="requestdesk_blog_podcast_episode" column="post_id"
+                    referenceTable="requestdesk_blog_post" referenceColumn="post_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="REQUESTDESK_BLOG_PODCAST_EPISODE_SHOW"
+                    table="requestdesk_blog_podcast_episode" column="show_id"
+                    referenceTable="requestdesk_blog_podcast_show" referenceColumn="show_id" onDelete="CASCADE"/>
+        <index referenceId="REQUESTDESK_BLOG_PODCAST_EPISODE_SHOW_ID" indexType="btree">
+            <column name="show_id"/>
+        </index>
+    </table>
 </schema>

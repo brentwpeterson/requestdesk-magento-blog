@@ -19,10 +19,12 @@ namespace RequestDesk\Blog\Controller\Adminhtml\Post;
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Catalog\Model\ImageUploader;
+use Magento\Framework\App\Request\DataPersistorInterface;
 use Magento\Framework\App\ResourceConnection;
 use RequestDesk\Blog\Api\Data\PostInterface;
 use RequestDesk\Blog\Api\PostRepositoryInterface;
 use RequestDesk\Blog\Api\QaLinkResolverInterface;
+use RequestDesk\Blog\Model\Podcast\EpisodeStorage;
 use RequestDesk\Blog\Model\PostCategoryResolver;
 use RequestDesk\Blog\Model\PostFactory;
 use RequestDesk\Blog\Model\TagResolver;
@@ -58,6 +60,8 @@ class Save extends Action
      * @param ResourceConnection $resource
      * @param ImageUploader $imageUploader
      * @param UploaderImagePath $uploaderImagePath
+     * @param EpisodeStorage $episodeStorage
+     * @param DataPersistorInterface $dataPersistor
      */
     public function __construct(
         Context $context,
@@ -69,7 +73,9 @@ class Save extends Action
         private readonly LoggerInterface $logger,
         private readonly ResourceConnection $resource,
         private readonly ImageUploader $imageUploader,
-        private readonly UploaderImagePath $uploaderImagePath
+        private readonly UploaderImagePath $uploaderImagePath,
+        private readonly EpisodeStorage $episodeStorage,
+        private readonly DataPersistorInterface $dataPersistor
     ) {
         parent::__construct($context);
         $this->postRepository = $postRepository;
@@ -99,6 +105,9 @@ class Save extends Action
                 $post = $this->postFactory->create();
             }
 
+            // Checked first, so a wrong link stops the save before the post changes.
+            $episode = $this->episodeStorage->read((array)($data['podcast'] ?? []));
+
             $post->setTitle($data['title'] ?? '');
             $post->setContent($data['content'] ?? '');
             // Blank the column rather than storing '', so "never written" and
@@ -121,13 +130,16 @@ class Save extends Action
                 $post->setAuthor((string)$data['author']);
             }
             $post->setAuthorId(!empty($data['author_id']) ? (int)$data['author_id'] : null);
+            // Empty is "follow the rules" (NULL) and "0" is "none", see Model\Cta.
+            $ctaChoice = (string)($data['cta_id'] ?? '');
+            $post->setData('cta_id', $ctaChoice !== '' ? (int)$ctaChoice : null);
             $this->applyPublishStatus($post, $data);
             $post->setCommentsEnabled(isset($data['comments_enabled']) ? (bool)$data['comments_enabled'] : false);
 
             $this->postRepository->save($post);
 
             $savedId = (int)$post->getId();
-            $failed = $this->syncAssociations($savedId, $data);
+            $failed = $this->syncAssociations($savedId, $data, $episode);
             $this->touch($savedId);
 
             if ($failed === []) {
@@ -152,6 +164,9 @@ class Save extends Action
             $this->logger->error('RequestDesk Blog: failed to save post', ['exception' => $e]);
             $this->messageManager->addErrorMessage(__('An error occurred while saving the post.'));
         }
+
+        // Read back by Model\Post\DataProvider, so nothing typed is lost.
+        $this->dataPersistor->set('requestdesk_blog_post', $data);
 
         return $resultRedirect->setPath('*/*/edit', ['post_id' => $postId]);
     }
@@ -402,9 +417,10 @@ class Save extends Action
      *
      * @param int $postId
      * @param array $data
+     * @param array|null $episode from EpisodeStorage::read()
      * @return string[] Labels of the associations that could not be saved
      */
-    private function syncAssociations(int $postId, array $data): array
+    private function syncAssociations(int $postId, array $data, ?array $episode): array
     {
         $syncs = [
             'Categories' => fn () => $this->categoryResolver->syncForPost(
@@ -421,6 +437,10 @@ class Save extends Action
                 (array)($data['qa_ids'] ?? [])
             ),
         ];
+        // Only when the form sent the fieldset, so a save without it changes nothing.
+        if (array_key_exists('podcast', $data)) {
+            $syncs['Podcast episode'] = fn () => $this->episodeStorage->save($postId, $episode);
+        }
 
         $failed = [];
         foreach ($syncs as $label => $sync) {

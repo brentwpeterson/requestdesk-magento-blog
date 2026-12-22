@@ -237,6 +237,13 @@ class PostList extends Template implements IdentityInterface
             ->addSortOrder($sort);
         if ($postIds !== null) {
             $criteria->addFilter(PostInterface::POST_ID, $postIds ?: [self::NO_MATCH_POST_ID], 'in');
+        } else {
+            // Here and not in loadPostResults(), which a site's own list class
+            // can replace: the setting has to hold there too.
+            $offTheList = $this->categoryResolver->getPostIdsKeptOffTheList();
+            if ($offTheList !== []) {
+                $criteria->addFilter(PostInterface::POST_ID, $offTheList, 'nin');
+            }
         }
         if ($pageSize !== null) {
             $criteria->setPageSize($pageSize)->setCurrentPage($currentPage ?? 1);

@@ -81,7 +81,8 @@ class BlogItemProviderTest extends TestCase
             $itemFactory,
             $this->configReader,
             $this->scopeConfig,
-            $this->config
+            $this->config,
+            $this->createMock(\RequestDesk\Blog\Model\PodcastConfig::class)
         );
     }
 

@@ -25,6 +25,7 @@ use RequestDesk\Blog\Model\AuthorResolver;
 use RequestDesk\Blog\Model\CommentManager;
 use RequestDesk\Blog\Model\TagResolver;
 use RequestDesk\Blog\Model\Config;
+use RequestDesk\Blog\Model\Podcast\EpisodeSchema;
 
 /**
  * Builds the answer-engine JSON-LD for a blog post — a BlogPosting node on every
@@ -44,6 +45,7 @@ class BlogSchema implements ArgumentInterface
      * @param TagResolver $tagResolver
      * @param CommentManager $commentManager
      * @param Config $config
+     * @param EpisodeSchema $episodeSchema
      */
     public function __construct(
         private readonly UrlInterface $urlBuilder,
@@ -55,7 +57,8 @@ class BlogSchema implements ArgumentInterface
         private readonly AuthorResolver $authorResolver,
         private readonly TagResolver $tagResolver,
         private readonly CommentManager $commentManager,
-        private readonly Config $config
+        private readonly Config $config,
+        private readonly EpisodeSchema $episodeSchema
     ) {
     }
 
@@ -74,6 +77,9 @@ class BlogSchema implements ArgumentInterface
             if ($faqNode !== null) {
                 $nodes[] = $faqNode;
             }
+
+            $postUrl = PostUrl::resolve($post, $this->urlBuilder, $this->config->getUrlPrefix(), $this->config->getUrlSuffix());
+            array_push($nodes, ...$this->episodeSchema->build($post, $postUrl));
 
             $payload = ['@context' => 'https://schema.org', '@graph' => $nodes];
 

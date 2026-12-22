@@ -49,6 +49,41 @@ This extension reuses native Magento constructs instead of inventing parallel on
 - **Tags** are a blog-owned taxonomy with their own admin grid
   (Content → RequestDesk Blog → Tags), tag archive pages, and schema keywords.
 
+### Calls to action
+Managed at Content → RequestDesk Blog → Calls to Action. A call to action is a box
+with a heading, text, a button and an optional image. It is added to the post when
+the page loads, so the post's own content never changes.
+- **Where it shows:** all posts, or posts in chosen categories, with chosen tags, or
+  picked one by one. A post matching any of them gets it
+- **Default:** one can be set to fill in on every post that no other one matches
+- **When it shows:** optional start and end dates. A cron job that runs every minute
+  clears the cached pages when a date passes
+- **Position:** after a set paragraph, halfway, before the Q&A, or at the end. It
+  is never placed inside a list, table, quote or the Q&A
+- **Per post:** the post form's Call to Action field is Automatic (follow the rules),
+  None, or one named call to action
+- One per post. When several match, the lowest priority number wins, then the newest
+
+### Podcasts
+A podcast episode is a blog post with a show chosen in the post form's Podcast
+Episode section. Its address, text and comments stay those of the post.
+- **Episodes:** season, episode number, guest, video link (YouTube, Vimeo or a file),
+  audio link (Transistor or a file) and transcript. The player goes at the top of the
+  post, and the same video embedded in the text is left out when the page is shown
+- **Shows:** the groups on the podcast page, at Content → RequestDesk Blog → Podcast
+  Shows. Deleting a show leaves its episodes on the blog as posts
+- **Podcast page:** banner, optional HubSpot form, newest episode, then every episode
+  by show. Off until enabled at Stores → Configuration → RequestDesk → Blog → Podcasts.
+  It takes over its address even when a category already uses it, and gives it back
+  when turned off
+- **Blog list:** a setting keeps episodes off the main list
+- Adds `PodcastSeries`, `PodcastEpisode` and `VideoObject` JSON-LD
+- Existing posts become episodes with a command. Season and episode number are read
+  from the title and the video from the text. Safe to run again:
+  ```bash
+  bin/magento requestdesk:blog:import-podcasts --category="10:Recent Interviews" --dry-run
+  ```
+
 ### Comments
 - Guest comment form with form-key CSRF protection and a honeypot spam guard
 - Moderation grid (pending / approved / spam) with mass Approve / Spam / Delete
@@ -951,6 +986,21 @@ Answer Engine Optimization (AEO) is the practice of structuring content so AI sy
 - Content not optimized for AI will become invisible
 
 ## Changelog
+
+### 1.16.0 (2026-12-22)
+
+1.15.0 is reserved for the multi-website work, which is not released yet.
+
+- **New: podcasts.** A post becomes an episode when a show is chosen in its Podcast Episode section:
+  season, episode number, guest, video, audio and transcript, with the player on top of the post. A podcast
+  page lists the episodes by show, with a banner and an optional HubSpot form. Off until enabled at
+  Stores → Configuration → RequestDesk → Blog → Podcasts.
+- **New: `requestdesk:blog:import-podcasts`** turns the posts of a blog category into episodes. Addresses
+  and text stay as they are.
+- **New: calls to action.** Boxes made once and added to posts when the page loads, chosen by category,
+  tag or post, with a position, dates and a default for posts nothing else matches.
+- The post form keeps what was typed when a save is refused.
+- Run `bin/magento setup:upgrade` and `setup:di:compile`: there are new tables and constructor changes.
 
 ### 1.14.7 (2026-12-21)
 

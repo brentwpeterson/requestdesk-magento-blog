@@ -69,7 +69,8 @@ class BlogSchemaBreadcrumbTest extends TestCase
             $authors,
             $tags,
             $comments,
-            $config
+            $config,
+            $this->createMock(\RequestDesk\Blog\Model\Podcast\EpisodeSchema::class)
         );
     }
 

@@ -1,0 +1,57 @@
+<?php
+/**
+ * RequestDesk Blog - player and details above a podcast episode's text
+ *
+ * One template for Luma and Hyva, styled here for the same reason as cta.phtml.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use RequestDesk\Blog\Model\Podcast\Player;
+
+/** @var array $episode */
+$episode = $block->getData('episode');
+$title = (string) $block->getData('title');
+$video = $block->getData('video');
+$audio = $block->getData('audio');
+$details = array_filter([
+    $episode['season'] !== null ? (string) __('Season %1', (int) $episode['season']) : '',
+    $episode['episode_number'] !== null ? (string) __('Episode %1', (int) $episode['episode_number']) : '',
+    (string) $episode['guest'] !== '' ? (string) __('With %1', $episode['guest']) : '',
+]);
+?>
+<style>
+    .rd-episode { margin: 0 0 2rem; }
+    .rd-episode__video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .75rem; background: #111827; }
+    .rd-episode__audio { display: block; width: 100%; margin: 1rem 0 0; border: 0; }
+    .rd-episode .rd-episode__details { margin: 1rem 0 0; font-weight: 600; color: #374151; text-align: start; }
+    .rd-episode .rd-episode__links { margin: 1rem 0 0; text-align: start; }
+    .rd-transcript { margin: 2.5rem 0 0; padding: 1rem 1.25rem; border: 1px solid #e5e7eb; border-radius: .75rem; }
+    .rd-transcript summary { cursor: pointer; font-weight: 700; color: #111827; }
+    .rd-transcript p { margin: 1rem 0 0; text-align: start; }
+</style>
+<div class="rd-episode" data-rd-episode="<?= (int) $episode['post_id'] ?>">
+    <?php if ($video !== null && $video['type'] === Player::TYPE_IFRAME): ?>
+        <iframe class="rd-episode__video" src="<?= $escaper->escapeUrl($video['src']) ?>" title="<?= $escaper->escapeHtmlAttr($title) ?>" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <?php elseif ($video !== null && $video['type'] === Player::TYPE_FILE): ?>
+        <video class="rd-episode__video" src="<?= $escaper->escapeUrl($video['src']) ?>" controls preload="metadata" aria-label="<?= $escaper->escapeHtmlAttr($title) ?>"></video>
+    <?php endif; ?>
+
+    <?php if ($audio !== null && $audio['type'] === Player::TYPE_IFRAME): ?>
+        <iframe class="rd-episode__audio" src="<?= $escaper->escapeUrl($audio['src']) ?>" height="180" title="<?= $escaper->escapeHtmlAttr(__('Listen: %1', $title)) ?>"></iframe>
+    <?php elseif ($audio !== null && $audio['type'] === Player::TYPE_FILE): ?>
+        <audio class="rd-episode__audio" src="<?= $escaper->escapeUrl($audio['src']) ?>" controls preload="none" aria-label="<?= $escaper->escapeHtmlAttr(__('Listen: %1', $title)) ?>"></audio>
+    <?php endif; ?>
+
+    <?php if ($details !== []): ?>
+        <p class="rd-episode__details"><?= $escaper->escapeHtml(implode(' · ', $details)) ?></p>
+    <?php endif; ?>
+
+    <?php foreach (['video' => __('Watch this episode'), 'audio' => __('Listen to this episode')] as $kind => $label): ?>
+        <?php $media = $block->getData($kind); ?>
+        <?php if ($media !== null && $media['type'] === Player::TYPE_LINK): ?>
+            <p class="rd-episode__links"><a href="<?= $escaper->escapeUrl($media['src']) ?>"><?= $escaper->escapeHtml($label) ?></a></p>
+        <?php endif; ?>
+    <?php endforeach; ?>
+</div>
