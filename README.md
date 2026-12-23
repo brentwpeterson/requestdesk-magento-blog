@@ -987,7 +987,7 @@ Answer Engine Optimization (AEO) is the practice of structuring content so AI sy
 
 ## Changelog
 
-### 1.16.1 (unreleased)
+### 1.16.1 (2026-12-23)
 
 - **Fix:** an image chosen with "Select from Gallery" is now stored as the original file. Magento's media
   gallery hands the form a copy scaled down to 1000 pixels (`pub/media/.renditions`), so featured images
