@@ -987,6 +987,17 @@ Answer Engine Optimization (AEO) is the practice of structuring content so AI sy
 
 ## Changelog
 
+### 1.16.1 (unreleased)
+
+- **Fix:** an image chosen with "Select from Gallery" is now stored as the original file. Magento's media
+  gallery hands the form a copy scaled down to 1000 pixels (`pub/media/.renditions`), so featured images
+  looked soft. Applies to post featured images, author avatars and call to action images.
+- `setup:upgrade` repoints images saved before this at their originals, wherever the original is still on
+  disk. No image file is moved or deleted.
+- Images placed inside the post text come from Magento's own editor and still use the reduced copy. Their
+  size is set at Stores → Configuration → Advanced → System → Media Gallery Image Optimization.
+- Run `bin/magento setup:upgrade`, `setup:di:compile` and `cache:flush`.
+
 ### 1.16.0 (2026-12-22)
 
 1.15.0 is reserved for the multi-website work, which is not released yet.

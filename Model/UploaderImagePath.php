@@ -29,15 +29,18 @@ use RequestDesk\Blog\Block\ImageUrl;
  * the url the data provider gave it), or a pick from "Select from Gallery".
  * A gallery pick is never uploaded - it only posts the chosen file's url - so
  * treating every entry without tmp_name as "unchanged" silently threw the pick
- * away and kept the old image.
+ * away and kept the old image. The gallery hands over its reduced copy of the
+ * file; OriginalImagePath turns that back into the file that was picked.
  */
 class UploaderImagePath
 {
     /**
      * @param StoreManagerInterface $storeManager
+     * @param OriginalImagePath $originalImagePath
      */
     public function __construct(
-        private readonly StoreManagerInterface $storeManager
+        private readonly StoreManagerInterface $storeManager,
+        private readonly OriginalImagePath $originalImagePath
     ) {
     }
 
@@ -84,7 +87,7 @@ class UploaderImagePath
 
         $mediaBase = '/' . trim($mediaBase, '/') . '/';
         if ($path !== '' && str_starts_with($path, $mediaBase)) {
-            return rawurldecode(substr($path, strlen($mediaBase)));
+            return $this->originalImagePath->resolve(rawurldecode(substr($path, strlen($mediaBase))));
         }
 
         return $url;
