@@ -987,6 +987,11 @@ Answer Engine Optimization (AEO) is the practice of structuring content so AI sy
 
 ## Changelog
 
+### 1.16.2 (2026-12-29)
+
+- Fixed the `setup:upgrade` error in 1.16.1 by limiting the call to action button URL to Magento's
+  maximum of 1,024 characters. The admin form and save controller now enforce the same limit.
+
 ### 1.16.1 (2026-12-23)
 
 - **Fix:** an image chosen with "Select from Gallery" is now stored as the original file. Magento's media

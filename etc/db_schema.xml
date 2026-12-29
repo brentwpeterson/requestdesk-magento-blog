@@ -314,7 +314,7 @@
         <column xsi:type="varchar" name="heading" nullable="false" length="255" comment="Heading"/>
         <column xsi:type="text" name="body" nullable="true" comment="Text"/>
         <column xsi:type="varchar" name="button_label" nullable="false" length="255" comment="Button Text"/>
-        <column xsi:type="varchar" name="button_url" nullable="false" length="2048" comment="Button Link"/>
+        <column xsi:type="varchar" name="button_url" nullable="false" length="1024" comment="Button Link"/>
         <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Image Path"/>
         <column xsi:type="varchar" name="image_alt" nullable="true" length="255" comment="Image Alt Text"/>
         <column xsi:type="varchar" name="placement" nullable="false" length="20" default="middle" comment="Position in the post"/>

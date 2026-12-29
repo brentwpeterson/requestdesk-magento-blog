@@ -124,6 +124,9 @@ class Save extends Action
                 throw new LocalizedException(__('%1 is required.', $label));
             }
         }
+        if (mb_strlen($fields['button_url'], 'UTF-8') > 1024) {
+            throw new LocalizedException(__('Button Link must be 1024 characters or fewer.'));
+        }
         if (!preg_match('#^(https?://|/|\#|mailto:|tel:)#i', $fields['button_url'])) {
             throw new LocalizedException(__('Button Link must start with https://, http://, /, #, mailto: or tel:.'));
         }
