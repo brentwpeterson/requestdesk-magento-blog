@@ -26,6 +26,7 @@ $generatedFactories = [
     'Magento\Sitemap\Model\SitemapItemInterfaceFactory',
     'RequestDesk\Blog\Model\PostFactory',
     'RequestDesk\Blog\Model\ResourceModel\Cta\CollectionFactory',
+    'RequestDesk\Blog\Model\ResourceModel\Popup\CollectionFactory',
 ];
 
 foreach ($generatedFactories as $factory) {

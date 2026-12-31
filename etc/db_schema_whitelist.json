@@ -224,6 +224,39 @@
             "PRIMARY": true
         }
     },
+    "requestdesk_blog_popup": {
+        "column": {
+            "popup_id": true,
+            "name": true,
+            "status": true,
+            "is_live": true,
+            "heading": true,
+            "body": true,
+            "cms_block_id": true,
+            "button_label": true,
+            "button_url": true,
+            "image": true,
+            "image_alt": true,
+            "applies_to": true,
+            "url_paths": true,
+            "category_ids": true,
+            "store_ids": true,
+            "device": true,
+            "trigger_type": true,
+            "delay_seconds": true,
+            "scroll_percent": true,
+            "frequency": true,
+            "frequency_days": true,
+            "start_at": true,
+            "end_at": true,
+            "sort_order": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
     "requestdesk_blog_podcast_show": {
         "column": {
             "show_id": true,
