@@ -64,6 +64,25 @@ the page loads, so the post's own content never changes.
   None, or one named call to action
 - One per post. When several match, the lowest priority number wins, then the newest
 
+### Popups
+Managed at Content → RequestDesk Blog → Popups. A popup can show on any storefront page,
+not only the blog. It works on Luma and Hyva.
+- **What it says:** heading, text, image and button, or a CMS block for anything else,
+  such as a newsletter form
+- **Where it shows:** the whole site, the home page, the blog, or selected page addresses
+  (`/services/*`) and product categories. Also by store view, and desktop or mobile.
+  Never during checkout
+- **When it opens:** as the page loads, after some seconds, after scrolling, or when the
+  visitor is about to leave
+- **How often:** once, once per visit, again after some days, or on every page view. This is
+  kept in the visitor's browser (localStorage keys starting with `rd_popup_`) and is not
+  sent to the store. A browser that blocks storage only gets popups set to every page view
+- **Dates:** optional start and end. A cron job that runs every minute clears the cached
+  pages when a date passes
+- One per page view. When several match, the lowest priority number wins, then the newest
+- Saving a popup clears every cached page, since popups sit on all of them
+- A theme can change the look by overriding `RequestDesk_Blog::popup/popups.phtml`
+
 ### Podcasts
 A podcast episode is a blog post with a show chosen in the post form's Podcast
 Episode section. Its address, text and comments stay those of the post.
@@ -986,6 +1005,13 @@ Answer Engine Optimization (AEO) is the practice of structuring content so AI sy
 - Content not optimized for AI will become invisible
 
 ## Changelog
+
+### Unreleased
+
+- **New: popups.** Show a message, an image, a button or a CMS block in a popup on any storefront page.
+  See [Popups](#popups). Nothing changes on a store until a popup is created.
+- Admin roles with limited access need the new "Manage Popups" permission.
+- Run `bin/magento setup:upgrade`, `setup:di:compile`, `setup:static-content:deploy` and `cache:flush`.
 
 ### 1.16.2 (2026-12-29)
 
