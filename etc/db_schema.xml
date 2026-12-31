@@ -333,6 +333,38 @@
         </constraint>
     </table>
 
+    <table name="requestdesk_blog_popup" resource="default" engine="innodb" comment="RequestDesk Blog Popups">
+        <column xsi:type="int" name="popup_id" unsigned="true" nullable="false" identity="true" comment="Popup ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Name, admin only"/>
+        <column xsi:type="smallint" name="status" unsigned="true" nullable="false" default="1" comment="Status (0=Disabled, 1=Enabled)"/>
+        <column xsi:type="smallint" name="is_live" unsigned="true" nullable="false" default="0" comment="Last live state seen by the cron"/>
+        <column xsi:type="varchar" name="heading" nullable="true" length="255" comment="Heading"/>
+        <column xsi:type="text" name="body" nullable="true" comment="Text"/>
+        <column xsi:type="int" name="cms_block_id" unsigned="true" nullable="true" comment="CMS block shown in the popup"/>
+        <column xsi:type="varchar" name="button_label" nullable="true" length="255" comment="Button Text"/>
+        <column xsi:type="varchar" name="button_url" nullable="true" length="1024" comment="Button Link"/>
+        <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Image Path"/>
+        <column xsi:type="varchar" name="image_alt" nullable="true" length="255" comment="Image Alt Text"/>
+        <column xsi:type="varchar" name="applies_to" nullable="false" length="20" default="all" comment="all, home, blog or selected"/>
+        <column xsi:type="text" name="url_paths" nullable="true" comment="Page addresses, one per line, * matches anything"/>
+        <column xsi:type="text" name="category_ids" nullable="true" comment="Product category IDs, comma-separated"/>
+        <column xsi:type="varchar" name="store_ids" nullable="false" length="255" default="0" comment="Store view IDs, comma-separated (0 = all)"/>
+        <column xsi:type="varchar" name="device" nullable="false" length="20" default="all" comment="all, desktop or mobile"/>
+        <column xsi:type="varchar" name="trigger_type" nullable="false" length="20" default="delay" comment="load, delay, scroll or exit"/>
+        <column xsi:type="int" name="delay_seconds" unsigned="true" nullable="false" default="5" comment="Seconds the delay trigger waits"/>
+        <column xsi:type="smallint" name="scroll_percent" unsigned="true" nullable="false" default="50" comment="Share of the page the scroll trigger waits for"/>
+        <column xsi:type="varchar" name="frequency" nullable="false" length="20" default="days" comment="always, visit, days or once"/>
+        <column xsi:type="int" name="frequency_days" unsigned="true" nullable="false" default="7" comment="Days before the same visitor sees it again"/>
+        <column xsi:type="datetime" name="start_at" nullable="true" comment="Shows from (UTC)"/>
+        <column xsi:type="datetime" name="end_at" nullable="true" comment="Shows until (UTC)"/>
+        <column xsi:type="int" name="sort_order" unsigned="true" nullable="false" default="0" comment="Priority, lowest wins"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="popup_id"/>
+        </constraint>
+    </table>
+
     <!-- Podcast shows: the groups on the podcast page. -->
     <table name="requestdesk_blog_podcast_show" resource="default" engine="innodb" comment="RequestDesk Blog Podcast Shows">
         <column xsi:type="int" name="show_id" unsigned="true" nullable="false" identity="true" comment="Show ID"/>

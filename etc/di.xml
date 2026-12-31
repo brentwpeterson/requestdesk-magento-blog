@@ -71,6 +71,7 @@
                 <item name="requestdesk_blog_comment_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Comment\Grid\Collection</item>
                 <item name="requestdesk_blog_tag_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Tag\Grid\Collection</item>
                 <item name="requestdesk_blog_cta_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Cta\Grid\Collection</item>
+                <item name="requestdesk_blog_popup_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Popup\Grid\Collection</item>
                 <item name="requestdesk_blog_show_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Podcast\Show\Grid\Collection</item>
                 <item name="requestdesk_blog_episode_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Podcast\Episode\Grid\Collection</item>
                 <item name="requestdesk_blog_author_listing_data_source" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Author\Grid\Collection</item>
@@ -166,6 +167,13 @@
         </arguments>
     </type>
 
+    <!-- Popup images share the post image folder too. -->
+    <type name="RequestDesk\Blog\Controller\Adminhtml\Popup\Save">
+        <arguments>
+            <argument name="imageUploader" xsi:type="object">RequestDesk\Blog\Model\PostImageUploader</argument>
+        </arguments>
+    </type>
+
     <!-- Purge the blog page cache after CLI commands that write blog data
          directly. See Plugin/CleanBlogCacheAfterCommand. -->
     <type name="RequestDesk\Blog\Console\Command\DisableCommentsCommand">
@@ -225,6 +233,15 @@
         <arguments>
             <argument name="mainTable" xsi:type="string">requestdesk_blog_cta</argument>
             <argument name="resourceModel" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Cta</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Popup Grid Collection (registered in the CollectionFactory node above) -->
+    <virtualType name="RequestDesk\Blog\Model\ResourceModel\Popup\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">requestdesk_blog_popup</argument>
+            <argument name="resourceModel" xsi:type="string">RequestDesk\Blog\Model\ResourceModel\Popup</argument>
         </arguments>
     </virtualType>
 

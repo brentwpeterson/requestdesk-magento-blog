@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * RequestDesk Blog Popup Form UI Component
+ *
+ * @category  RequestDesk
+ * @package   RequestDesk_Blog
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">requestdesk_blog_popup_form.requestdesk_blog_popup_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Popup</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+
+    <settings>
+        <buttons>
+            <button name="back" class="RequestDesk\Blog\Block\Adminhtml\Tag\Edit\BackButton"/>
+            <button name="delete" class="RequestDesk\Blog\Block\Adminhtml\Popup\Edit\DeleteButton"/>
+            <button name="save" class="RequestDesk\Blog\Block\Adminhtml\Tag\Edit\SaveButton"/>
+            <button name="save_and_continue" class="RequestDesk\Blog\Block\Adminhtml\Tag\Edit\SaveAndContinueButton"/>
+        </buttons>
+        <namespace>requestdesk_blog_popup_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>requestdesk_blog_popup_form.requestdesk_blog_popup_form_data_source</dep>
+        </deps>
+    </settings>
+
+    <dataSource name="requestdesk_blog_popup_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="requestdesk_blog/popup/save"/>
+        </settings>
+        <dataProvider class="RequestDesk\Blog\Model\Popup\DataProvider"
+                      name="requestdesk_blog_popup_form_data_source">
+            <settings>
+                <requestFieldName>popup_id</requestFieldName>
+                <primaryFieldName>popup_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <fieldset name="general">
+        <settings>
+            <label translate="true">General</label>
+        </settings>
+
+        <field name="popup_id" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <visible>false</visible>
+            </settings>
+        </field>
+
+        <field name="name" sortOrder="10" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                    <rule name="max_text_length" xsi:type="number">255</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Name</label>
+                <notice translate="true">For your own list. Visitors never see it.</notice>
+            </settings>
+        </field>
+
+        <field name="status" sortOrder="20" formElement="select">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="string">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Status</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Magento\Config\Model\Config\Source\Enabledisable"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+
+    <fieldset name="message">
+        <settings>
+            <label translate="true">Message</label>
+        </settings>
+
+        <field name="heading" sortOrder="10" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">255</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Heading</label>
+                <notice translate="true">Needed unless you choose a CMS block below.</notice>
+            </settings>
+        </field>
+
+        <field name="body" sortOrder="20" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Text</label>
+                <notice translate="true">Plain text. Line breaks are kept.</notice>
+            </settings>
+        </field>
+
+        <field name="cms_block_id" sortOrder="30" formElement="select">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="string"></item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">CMS Block</label>
+                <notice translate="true">Optional. For anything the other fields cannot do, such as a sign-up form. Shows below the text.</notice>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="RequestDesk\Blog\Model\Popup\Source\CmsBlock"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+
+        <field name="button_label" sortOrder="40" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">255</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Button Text</label>
+                <notice translate="true">Optional. Fill in both the text and the link.</notice>
+            </settings>
+        </field>
+
+        <field name="button_url" sortOrder="50" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">1024</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Button Link</label>
+                <notice translate="true">A full address (https://...) or a path on this site (/contact).</notice>
+            </settings>
+        </field>
+
+        <field name="image" sortOrder="60">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Image</item>
+                    <item name="formElement" xsi:type="string">imageUploader</item>
+                    <item name="componentType" xsi:type="string">imageUploader</item>
+                    <item name="dataScope" xsi:type="string">image</item>
+                    <item name="uploaderConfig" xsi:type="array">
+                        <item name="url" xsi:type="url" path="requestdesk_blog/popup/upload"/>
+                    </item>
+                    <item name="previewTmpl" xsi:type="string">RequestDesk_Blog/form/element/image-preview</item>
+                    <item name="allowedExtensions" xsi:type="string">jpg jpeg png gif webp</item>
+                    <item name="maxFileSize" xsi:type="number">4194304</item>
+                    <item name="notice" xsi:type="string" translate="true">Optional. JPG, PNG, GIF or WebP, up to 4 MB.</item>
+                </item>
+            </argument>
+        </field>
+
+        <field name="image_alt" sortOrder="70" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">255</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Image Alt</label>
+                <notice translate="true">Describes the image for screen readers. Leave empty if it is decoration.</notice>
+            </settings>
+        </field>
+    </fieldset>
+
+    <fieldset name="pages">
+        <settings>
+            <label translate="true">Where It Shows</label>
+        </settings>
+
+        <field name="applies_to" sortOrder="10" formElement="select">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="string">all</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Show On</label>
+                <notice translate="true">Popups never open during checkout.</notice>
+                <switcherConfig>
+                    <rules>
+                        <rule name="0">
+                            <value>all</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.pages.url_paths</target>
+                                    <callback>hide</callback>
+                                </action>
+                                <action name="1">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.pages.category_ids</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="1">
+                            <value>home</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.pages.url_paths</target>
+                                    <callback>hide</callback>
+                                </action>
+                                <action name="1">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.pages.category_ids</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="2">
+                            <value>blog</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.pages.url_paths</target>
+                                    <callback>hide</callback>
+                                </action>
+                                <action name="1">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.pages.category_ids</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="3">
+                            <value>selected</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.pages.url_paths</target>
+                                    <callback>show</callback>
+                                </action>
+                                <action name="1">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.pages.category_ids</target>
+                                    <callback>show</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                    </rules>
+                    <enabled>true</enabled>
+                </switcherConfig>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="RequestDesk\Blog\Model\Popup\Source\AppliesTo"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+
+        <field name="url_paths" sortOrder="20" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Page Addresses</label>
+                <notice translate="true">One per line, such as /contact. Use * for any text: /services/* covers every page under /services/.</notice>
+            </settings>
+        </field>
+
+        <field name="category_ids" component="Magento_Ui/js/form/element/ui-select" sortOrder="30" formElement="select">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="filterOptions" xsi:type="boolean">true</item>
+                    <item name="multiple" xsi:type="boolean">true</item>
+                    <item name="chipsEnabled" xsi:type="boolean">true</item>
+                    <item name="disableLabel" xsi:type="boolean">true</item>
+                    <item name="levelsVisibility" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <elementTmpl>ui/grid/filters/elements/ui-select</elementTmpl>
+                <label translate="true">Product Categories</label>
+                <notice translate="true">Shows on these category pages and on the products in them.</notice>
+                <componentType>field</componentType>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Magento\Catalog\Ui\Component\Product\Form\Categories\Options"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+
+        <field name="store_ids" sortOrder="40" formElement="multiselect">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="string">0</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Store Views</label>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Magento\Cms\Ui\Component\Listing\Column\Cms\Options"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+
+        <field name="device" sortOrder="50" formElement="select">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="string">all</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Screens</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="RequestDesk\Blog\Model\Popup\Source\Device"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+
+    <fieldset name="timing">
+        <settings>
+            <label translate="true">When It Shows</label>
+        </settings>
+
+        <field name="trigger_type" sortOrder="10" formElement="select">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="string">delay</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Open</label>
+                <notice translate="true">About to leave means the mouse moves out through the top of the window. On a touch screen it means scrolling back up after reading.</notice>
+                <switcherConfig>
+                    <rules>
+                        <rule name="0">
+                            <value>load</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.delay_seconds</target>
+                                    <callback>hide</callback>
+                                </action>
+                                <action name="1">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.scroll_percent</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="1">
+                            <value>delay</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.delay_seconds</target>
+                                    <callback>show</callback>
+                                </action>
+                                <action name="1">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.scroll_percent</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="2">
+                            <value>scroll</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.delay_seconds</target>
+                                    <callback>hide</callback>
+                                </action>
+                                <action name="1">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.scroll_percent</target>
+                                    <callback>show</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="3">
+                            <value>exit</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.delay_seconds</target>
+                                    <callback>hide</callback>
+                                </action>
+                                <action name="1">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.scroll_percent</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                    </rules>
+                    <enabled>true</enabled>
+                </switcherConfig>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="RequestDesk\Blog\Model\Popup\Source\Trigger"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+
+        <field name="delay_seconds" sortOrder="20" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="string">5</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="validate-digits" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Seconds to Wait</label>
+            </settings>
+        </field>
+
+        <field name="scroll_percent" sortOrder="30" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="string">50</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="validate-digits" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Percent of the Page Scrolled</label>
+                <notice translate="true">From 1 to 100.</notice>
+            </settings>
+        </field>
+
+        <field name="frequency" sortOrder="40" formElement="select">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="string">days</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Show Each Visitor</label>
+                <notice translate="true">Remembered in the visitor's browser. To show a new message to people who saw an old one, create a new popup.</notice>
+                <switcherConfig>
+                    <rules>
+                        <rule name="0">
+                            <value>days</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.frequency_days</target>
+                                    <callback>show</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="1">
+                            <value>visit</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.frequency_days</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="2">
+                            <value>once</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.frequency_days</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                        <rule name="3">
+                            <value>always</value>
+                            <actions>
+                                <action name="0">
+                                    <target>requestdesk_blog_popup_form.requestdesk_blog_popup_form.timing.frequency_days</target>
+                                    <callback>hide</callback>
+                                </action>
+                            </actions>
+                        </rule>
+                    </rules>
+                    <enabled>true</enabled>
+                </switcherConfig>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="RequestDesk\Blog\Model\Popup\Source\Frequency"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+
+        <field name="frequency_days" sortOrder="50" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="string">7</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="validate-digits" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Days Before Showing Again</label>
+            </settings>
+        </field>
+
+        <field name="start_at" sortOrder="60" formElement="date">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="options" xsi:type="array">
+                        <item name="showsTime" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Start Date</label>
+                <notice translate="true">In the store time zone. Leave empty to start now.</notice>
+            </settings>
+        </field>
+
+        <field name="end_at" sortOrder="70" formElement="date">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="options" xsi:type="array">
+                        <item name="showsTime" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">End Date</label>
+                <notice translate="true">In the store time zone. Leave empty to keep it running.</notice>
+            </settings>
+        </field>
+
+        <field name="sort_order" sortOrder="80" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="validate-digits" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Priority</label>
+                <notice translate="true">A page opens one popup. When several match, the lowest number wins.</notice>
+            </settings>
+        </field>
+    </fieldset>
+</form>

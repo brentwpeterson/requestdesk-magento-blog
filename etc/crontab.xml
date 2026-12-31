@@ -30,5 +30,12 @@
              method="execute">
             <schedule>* * * * *</schedule>
         </job>
+
+        <!-- Refresh cached pages when a popup starts or ends -->
+        <job name="requestdesk_blog_refresh_popups"
+             instance="RequestDesk\Blog\Cron\RefreshPopups"
+             method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
     </group>
 </config>
